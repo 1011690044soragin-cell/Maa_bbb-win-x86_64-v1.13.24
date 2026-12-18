@@ -1,0 +1,90 @@
+{
+  "target": "C:\\Users\\Cucumber\\Desktop\\Maa_bbb-win-x86_64-v1.13.24",
+  "time": "2026-12-18T22:23:01.021601",
+  "files": [
+    {
+      "path": "agent/custom/action/SuperstringCombat.py",
+      "existed": true,
+      "merged_sha256": "c078f683ccc02f2c7b20b97cbb7c562b257897513a9320d043d25e5cccb50240",
+      "original_sha256": "2a4e301d3f4999edd9d573d55bd5b31e317dea5ad766b0fe92cae82c5bc145b1"
+    },
+    {
+      "path": "agent/custom/profiles/superstring/teams/default.json",
+      "existed": true,
+      "merged_sha256": "ec72d7005d12449a83157abdd90ef8d4912381842b81d7210a3efa8cfa11e032",
+      "original_sha256": "3149984cae5c1b1f735073283730522125db854c69b8f71c1f055fbfd12c6ea1"
+    },
+    {
+      "path": "agent/custom/utils/SuperstringQte.py",
+      "existed": false,
+      "merged_sha256": "c74c953e69312d37d933f081d59d58bde76619772fc2e7fb1bded6b9376bf84f"
+    },
+    {
+      "path": "tests/test_superstring_qte.py",
+      "existed": false,
+      "merged_sha256": "e5e56519678d580ca7318045bb671b5d2b5a33b135e925ffe99f9bebf69f06fc"
+    },
+    {
+      "path": "docs/qte-calibration/pipeline-qte.json.example",
+      "existed": false,
+      "merged_sha256": "1ee5307bb17e501aebbacf8c1e39e9dfe66536c269e7f2470e386ff7a4e42a02"
+    },
+    {
+      "path": "docs/qte-calibration/README.md",
+      "existed": false,
+      "merged_sha256": "d85645d3fbe29ba3b3ac1a447f9142ed59be21e6926987fdcc4e0cc5bccd6cfc"
+    },
+    {
+      "path": "docs/qte-calibration/team-qte.json.example",
+      "existed": false,
+      "merged_sha256": "479e3ed1f5b4b5862484a23902b0cce07d5320639bfa15af2a8d3dc15a4d397c"
+    },
+    {
+      "path": "交付文档/01_源码架构分析.md",
+      "existed": false,
+      "merged_sha256": "360a816540729cef118dbe483998ed4ebf68f8cb6e7a22def4c2df4e16858168"
+    },
+    {
+      "path": "交付文档/02_QTE系统设计方案.md",
+      "existed": false,
+      "merged_sha256": "9b9e1afbc021ba51165a07713c49304062ba9079f0042a4139dc862c51ac378f"
+    },
+    {
+      "path": "交付文档/03_代码修改记录.md",
+      "existed": false,
+      "merged_sha256": "517b23dcf63ba367cb3c575bddd28656cb08a38e8978e5fc936f70c609a34061"
+    },
+    {
+      "path": "交付文档/04_功能测试报告.md",
+      "existed": false,
+      "merged_sha256": "b45293e5afa33dafc87da09703580d8277ddabf05953d11f06beab458028f6ec"
+    },
+    {
+      "path": "交付文档/05_系统架构学习手册.md",
+      "existed": false,
+      "merged_sha256": "811adace775213950178d77b33bedfadef17e3cd71d50180e1e781f4d22b58b1"
+    },
+    {
+      "path": "交付文档/06_开发过程学习记录.md",
+      "existed": false,
+      "merged_sha256": "22287c82b13adc82ac5c96d52fcfc3db1d79c6527189a72d9c1ad5ba45a3db76"
+    },
+    {
+      "path": "交付文档/07_学习路线与自测题.md",
+      "existed": false,
+      "merged_sha256": "d8e65b961226092687cddfcaef61477a2a135fb4c4bdc08b1fb7a2e0fc12c972"
+    },
+    {
+      "path": "交付文档/00_原始交付说明.md",
+      "existed": false,
+      "merged_sha256": "35df3dea921c0ae0c0cc4c727faf997164ab692374b833d5e523ab4d02b84229"
+    }
+  ],
+  "validation": {
+    "passed": 23,
+    "skipped": 2,
+    "framework_dll": "C:\\Users\\Cucumber\\Desktop\\Maa_bbb-win-x86_64-v1.13.24\\maafw\\MaaFramework.dll",
+    "framework_version": "5.16.1",
+    "python_binding": "maafw==5.16.1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "role": "窈窕谍影",
+  "variant": "elysian_huashang",
+  "floor": 0,
+  "total": 17,
+  "role_verified": false,
+  "build_verified": false,
+  "acquired": [],
+  "families": {},
+  "phase": "选择刻印",
+  "target": "",
+  "result": "需要处理",
+  "reason": "初始专属刷新 8 次仍未找到华裳",
+  "exclusive_priority": [],
+  "buff_priority": [
+    "全伤",
+    "双伤",
+    "易伤",
+    "回复能量",
+    "双限提升"
+  ],
+  "gate_priority": [],
+  "disabled_families": [],
+  "shop_enabled": true,
+  "updated_at": "2026-12-13 20:31:05"
+}

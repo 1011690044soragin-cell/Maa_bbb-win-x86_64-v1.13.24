@@ -1,0 +1,42 @@
+test_click_or_wrong_key_action_is_not_used (test_desktop_superstring_qte.MockCallbackTests.test_click_or_wrong_key_action_is_not_used) ... DesktopSuperstringQte: 槽1 不是预期的单键 ClickKey，保留不切人出招
+DesktopSuperstringQte: PC 原出招节点不存在或不是预期的 ClickKey T/Q/E/F/J
+ok
+test_disabled_default_without_hud_or_when_stopping_sends_no_keys (test_desktop_superstring_qte.MockCallbackTests.test_disabled_default_without_hud_or_when_stopping_sends_no_keys) ... ok
+test_disabled_profile_only_runs_one_stock_action (test_desktop_superstring_qte.MockCallbackTests.test_disabled_profile_only_runs_one_stock_action) ... ok
+test_double_priority_and_reordering_require_clear_in_each_slot (test_desktop_superstring_qte.MockCallbackTests.test_double_priority_and_reordering_require_clear_in_each_slot) ... DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: cue_cleared_unconfirmed
+DesktopSuperstringQte: 槽2 click_submitted
+ok
+test_failed_submit_then_next_callback_normal_no_repeat (test_desktop_superstring_qte.MockCallbackTests.test_failed_submit_then_next_callback_normal_no_repeat) ... DesktopSuperstringQte: 槽1 controller_failed
+ok
+test_hud_dropout_or_failed_screencap_cannot_replay_slot_1 (test_desktop_superstring_qte.MockCallbackTests.test_hud_dropout_or_failed_screencap_cannot_replay_slot_1) ... DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: observation_lost_unconfirmed
+ok
+test_pipeline_gap_resets_partial_readiness_and_keeps_consumed_lock (test_desktop_superstring_qte.MockCallbackTests.test_pipeline_gap_resets_partial_readiness_and_keeps_consumed_lock) ... DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: observation_lost_unconfirmed
+ok
+test_slot_2_only_waits_then_resumes_stock_on_timeout (test_desktop_superstring_qte.MockCallbackTests.test_slot_2_only_waits_then_resumes_stock_on_timeout) ... DesktopSuperstringQte: 槽2 click_submitted
+DesktopSuperstringQte: timeout_unconfirmed
+ok
+test_snapshot_missing_pc_assets_keeps_stock (test_desktop_superstring_qte.MockCallbackTests.test_snapshot_missing_pc_assets_keeps_stock) ... DesktopSuperstringQte: PC QTE 标定不可用，保留不切人出招：QTE 节点 超弦空间-PC-QTE-本地标定-1-ready 缺少模板文件或模板不在 base/image：超弦空间-PC-QTE-本地标定-1-ready.png
+ok
+test_stale_frame_blocks_stock_and_switch (test_desktop_superstring_qte.MockCallbackTests.test_stale_frame_blocks_stock_and_switch) ... ok
+test_stop_mid_observation_suppresses_output (test_desktop_superstring_qte.MockCallbackTests.test_stop_mid_observation_suppresses_output) ... ok
+test_variant_frame_never_uses_other_geometry_for_switch (test_desktop_superstring_qte.MockCallbackTests.test_variant_frame_never_uses_other_geometry_for_switch) ... ok
+test_only_desktop_overlay_exposes_pc_nodes_and_legacy_options_are_unchanged (test_desktop_superstring_qte.NativeTests.test_only_desktop_overlay_exposes_pc_nodes_and_legacy_options_are_unchanged) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_real_win32_resource_actions_via_memory_only_keyboard (test_desktop_superstring_qte.NativeTests.test_real_win32_resource_actions_via_memory_only_keyboard) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: 槽2 click_submitted
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.573s
+
+OK

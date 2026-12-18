@@ -1,0 +1,1810 @@
+{
+    "name": "日常(每天都能做的任务)",
+    "item_id": "c_f9e85d07336f443f94a5380e3017f7bf",
+    "tasks": [
+        {
+            "name": "PreTask",
+            "item_id": "PreTask",
+            "is_checked": true,
+            "task_option": {}
+        },
+        {
+            "name": "Controller",
+            "item_id": "Controller",
+            "is_checked": true,
+            "task_option": {
+                "controller_type": "桌面端",
+                "桌面端": {
+                    "permission_required": true,
+                    "hwnd": "4657172",
+                    "window_name": "崩坏3",
+                    "class_name": "UnityWndClass",
+                    "device_name": "崩坏3(4657172)",
+                    "program_path": "D:/miHoYo Launcher/games/Honkai Impact 3rd Game/BH3.exe"
+                }
+            }
+        },
+        {
+            "name": "Resource",
+            "item_id": "Resource",
+            "is_checked": true,
+            "task_option": {
+                "resource": "键鼠操作",
+                "setting_options": {}
+            }
+        },
+        {
+            "name": "崩坏三 启动！",
+            "item_id": "t_c8dcb22bc4984120937dc9ee941286b5",
+            "is_checked": false,
+            "task_option": {
+                "启动游戏后首页等待弹窗": {
+                    "value": "Yes",
+                    "branches": {
+                        "Yes": {
+                            "游戏启动-首页重复轮数": {
+                                "value": {
+                                    "游戏启动-首页轮数": 3
+                                }
+                            },
+                            "游戏启动-首页每轮等待秒数": {
+                                "value": {
+                                    "游戏启动-首页秒数": 5
+                                }
+                            }
+                        }
+                    }
+                },
+                "登录打开二维码": {
+                    "value": "No"
+                },
+                "每次执行该启动任务间隔": {
+                    "value": "延迟五秒"
+                },
+                "月卡领取": {
+                    "value": "Yes"
+                },
+                "防误触模式": {
+                    "value": "No"
+                },
+                "若误触进了剧情": {
+                    "value": "慢慢过剧情"
+                },
+                "是否启动维护/升级检查": {
+                    "value": "Yes"
+                },
+                "不自行启动游戏": {
+                    "value": "No"
+                },
+                "特殊叉叉处理": {
+                    "value": "Yes"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "家园资源领取",
+            "item_id": "t_53c2dd5c285841f385e76d6da0224ef4",
+            "is_checked": false,
+            "task_option": {
+                "是否检查并领取所有溢出体力": {
+                    "value": "Yes"
+                },
+                "识别到返回要怎么做": {
+                    "value": "正常点击"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "日常奖励领取-第一次",
+            "item_id": "t_aee5fb292f09456fb4d8831a3c51d8c9",
+            "is_checked": false,
+            "task_option": {
+                "辅助菜单是否关闭检查": {
+                    "value": "Yes"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "材料远征",
+            "item_id": "t_c31b4064b2404e629747eb6248f731fa",
+            "is_checked": false,
+            "task_option": {
+                "材料远征体力不足时吃药吗": {
+                    "value": "No"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "家园远征派遣",
+            "item_id": "t_110fbdf138ca436fb543ccc924afff22",
+            "is_checked": false,
+            "task_option": {
+                "派遣时体力不足吃药吗": {
+                    "value": "No"
+                },
+                "家园派遣-物品选择策略": {
+                    "value": "上次选择"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "家园打工",
+            "item_id": "t_4ca090801bf945b0a7ae411c5d7bdd11",
+            "is_checked": false,
+            "task_option": {
+                "存在S+的打工时是否继续派遣": {
+                    "value": "Yes"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "舰团每日委托",
+            "item_id": "t_b4d46e78bcdc432c82c79d65a1402a9c",
+            "is_checked": false,
+            "task_option": {
+                "委托材料不足时自动补货": {
+                    "value": "Yes"
+                },
+                "舰团委托-只留家园票": {
+                    "value": "No"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "舰团保税仓库委托申请",
+            "item_id": "t_d42964b41e7640a1a507b61d848db691",
+            "is_checked": false,
+            "task_option": {
+                "保税仓库申请的委托物品": {
+                    "value": "时序通行证"
+                },
+                "需求物品阈值选择": {
+                    "value": "相似度83%"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "舰团每周活跃奖励",
+            "item_id": "t_41965dd1b8f649a39878b97956a15635",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "模拟作战室-减负",
+            "item_id": "t_7c69ab4394de4ed198f8fda73b6f19d5",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "后勤终端物品购买",
+            "item_id": "t_882f3f55a908460ea842ac9e5236adc4",
+            "is_checked": false,
+            "task_option": {
+                "后勤终端购买物品货币类型": {
+                    "value": "仅购买金币"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "每日40晶体核心",
+            "item_id": "t_59cdae88b6cf43d6b5c258e1b89745ae",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "日常奖励领取-第二次",
+            "item_id": "t_f99bc307e46d44d2bc757ac7252ab46a",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "日常活跃专领",
+            "item_id": "t_5aa0adba2721422fb1caa55d1492c434",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "凭证奖励尝试领取",
+            "item_id": "t_d4f9fde2dfc7416e9b1a038585a18622",
+            "is_checked": false,
+            "task_option": {
+                "你氪通行证了吗": {
+                    "value": "没氪"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "领取邮箱奖励",
+            "item_id": "t_ea484794150d4aa883eb27d6e0bbbcaa",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "退出/关闭游戏",
+            "item_id": "t_1959d50173254c64bff6b22fbff2b6e1",
+            "is_checked": false,
+            "task_option": {
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "往世乐土",
+            "item_id": "t_cfabc3538fea4d3ba3913322f2a4090c",
+            "is_checked": false,
+            "task_option": {
+                "往世乐土-关内角色": {
+                    "value": "浮生·渡尘之羽"
+                },
+                "往世乐土-关内流派": {
+                    "value": "往世乐土-深层序列-浮生·渡尘之羽-极诣+玄迹"
+                },
+                "往世乐土-战前增益选择": {
+                    "value": "Yes",
+                    "branches": {
+                        "Yes": {
+                            "乐土-战前buff-1": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-2": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-3": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-4": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-5": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-6": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-7": {
+                                "value": "Yes"
+                            }
+                        }
+                    }
+                },
+                "往世乐土-真我刻印自选": {
+                    "value": {
+                        "真我刻印自选优先级_1": ""
+                    }
+                },
+                "往世乐土-商店处理策略": {
+                    "value": "乐土商店处理-绕过商店不购买"
+                },
+                "往世乐土-商店处理策略-安卓": {
+                    "value": "自动购买"
+                },
+                "往世乐土-刻印优先级自选": {
+                    "value": "Yes",
+                    "branches": {
+                        "Yes": {
+                            "乐土-道中刻印优先级_1": {
+                                "value": "乐土-道中刻印优先级1_全伤"
+                            },
+                            "乐土-道中刻印优先级_2": {
+                                "value": "乐土-道中刻印优先级2_双伤"
+                            },
+                            "乐土-道中刻印优先级_3": {
+                                "value": "乐土-道中刻印优先级3_易伤"
+                            },
+                            "乐土-道中刻印优先级_4": {
+                                "value": "乐土-道中刻印优先级4_回能"
+                            },
+                            "乐土-道中刻印优先级_5": {
+                                "value": "乐土-道中刻印优先级5_双上限"
+                            },
+                            "乐土-道中刻印优先级_6": {
+                                "value": "乐土-道中刻印优先级6_不启用"
+                            },
+                            "乐土-道中刻印优先级_7": {
+                                "value": "乐土-道中刻印优先级7_不启用"
+                            },
+                            "乐土-道中刻印优先级_8": {
+                                "value": "乐土-道中刻印优先级8_不启用"
+                            },
+                            "乐土-道中刻印优先级_9": {
+                                "value": "乐土-道中刻印优先级9_不启用"
+                            },
+                            "乐土-道中刻印优先级_10": {
+                                "value": "乐土-道中刻印优先级10_不启用"
+                            }
+                        }
+                    }
+                },
+                "往世乐土-门的选择优先级": {
+                    "value": "No",
+                    "branches": {
+                        "Yes": {
+                            "乐土-选门优先级_1": {
+                                "value": "乐土选门优先级-1-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_2": {
+                                "value": "乐土选门优先级-2-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_3": {
+                                "value": "乐土选门优先级-3-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_4": {
+                                "value": "乐土选门优先级-4-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_5": {
+                                "value": "乐土选门优先级-5-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_6": {
+                                "value": "乐土选门优先级-6-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_7": {
+                                "value": "乐土选门优先级-7-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_8": {
+                                "value": "乐土选门优先级-8-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_9": {
+                                "value": "乐土选门优先级-9-不选",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_10": {
+                                "value": "乐土选门优先级-10-不选",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "往世乐土-禁用刻印": {
+                    "value": "无"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "万象虚境",
+            "item_id": "t_94e935d8de8144bdb1e218bb8e7f6aa5",
+            "is_checked": false,
+            "task_option": {
+                "万象虚境-挑战模式选择": {
+                    "value": "1-5战斗6-7减负",
+                    "branches": {
+                        "1-5战斗6-7减负": {
+                            "万象虚境-出击模式循环次数": {
+                                "value": {
+                                    "万象虚境-领完奖励回到任务开始层次数": 1
+                                }
+                            }
+                        },
+                        "战斗模式(只推荐1-5层)": {
+                            "万象虚境-出击模式循环次数": {
+                                "value": {
+                                    "万象虚境-领完奖励回到任务开始层次数": 1
+                                },
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "万象虚境-层数选择": {
+                    "value": "第7层(G4)"
+                },
+                "万象虚境-副本选择": {
+                    "value": "千刃之冢"
+                },
+                "是否消耗时序通行证": {
+                    "value": "No",
+                    "branches": {
+                        "Yes": {
+                            "万象虚境-时序通行证不足处理": {
+                                "value": "返回主菜单",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "万象虚境-时序通行证不足处理": {
+                    "value": "返回主菜单"
+                },
+                "万象虚境-挑战次数选择": {
+                    "value": "不变"
+                },
+                "挑战次数＞剩余挑战机会时逐渐减1直到够减负": {
+                    "value": "No"
+                },
+                "出击模式战时检测条件": {
+                    "value": "黑洞技能"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "记忆战场-减负",
+            "item_id": "t_db47657fb05c463cb2ac5c6e61f7674e",
+            "is_checked": false,
+            "task_option": {
+                "记忆战场-尝试打最后一层": {
+                    "value": "No",
+                    "branches": {
+                        "Yes": {
+                            "记忆战场-增益模式开关": {
+                                "value": "Yes",
+                                "hidden": true
+                            },
+                            "记忆战场-编队": {
+                                "value": "不更换编队",
+                                "hidden": true
+                            },
+                            "记忆战场-战斗逻辑": {
+                                "value": "乱打-不切人",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "记忆战场-是否检查挑战次数是否为0": {
+                    "value": "No"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "冒险委托-减负",
+            "item_id": "t_468fa8ab191d43bfab13ec1170960399",
+            "is_checked": false,
+            "task_option": {
+                "有刷新次数时每次刷新间隔": {
+                    "value": "3秒"
+                },
+                "委托地图选择": {
+                    "value": "樱色轮回"
+                },
+                "接委托时体力不足处理": {
+                    "value": "不吃药直接退"
+                },
+                "第五委托尝试刷氵": {
+                    "value": "No"
+                },
+                "报酬接取优先级-1": {
+                    "value": "逆熵"
+                },
+                "报酬接取优先级-2": {
+                    "value": "高级技能材料"
+                },
+                "报酬接取优先级-3": {
+                    "value": "空间透镜"
+                },
+                "报酬接取优先级-4": {
+                    "value": "相转移镜面"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "卖材料换星石",
+            "item_id": "t_6b1d7192878f42b2bca9b3883ea026c3",
+            "is_checked": false,
+            "task_option": {
+                "换星石-换取材料选择": {
+                    "value": "换星石-材料选择-天命虚数核心"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "乐土每周商店购买",
+            "item_id": "t_56af8f14919548a9a03f7ed1887e1ca7",
+            "is_checked": false,
+            "task_option": {
+                "锚点识别契合阈值": {
+                    "value": "80%"
+                },
+                "是否启用色块识别乐土币不足": {
+                    "value": "Yes"
+                },
+                "乐土商店检查锚点": {
+                    "value": "都行(大概是都行？)"
+                },
+                "聚能·空间透镜": {
+                    "value": "Yes"
+                },
+                "相转移镜面": {
+                    "value": "Yes"
+                },
+                "吼吼休假卷": {
+                    "value": "Yes"
+                },
+                "时序通行证": {
+                    "value": "Yes"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "克莱茵在线乐土打灰",
+            "item_id": "t_643a8e71d4b74e419ca21d289a0b059b",
+            "is_checked": false,
+            "task_option": {
+                "克莱茵打灰-无限刷取": {
+                    "value": "No",
+                    "branches": {
+                        "No": {
+                            "克莱茵打灰-循环次数": {
+                                "value": {
+                                    "克莱茵打灰-次数循环": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "当进入时有正在进行的关卡": {
+                    "value": "停止任务并返回主菜单"
+                },
+                "要用什么刷等级": {
+                    "value": "只打一层",
+                    "branches": {
+                        "减负模式刷": {
+                            "克莱茵打灰减负模式战斗结束缓冲次数": {
+                                "value": "不进行缓冲",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-乐土币刷满后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-升满级后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰减负模式的走路配置之————每次前进走多久": {
+                                "value": "就点一下",
+                                "hidden": true
+                            },
+                            "克莱茵打灰减负模式的走路配置之————每次前进间隔": {
+                                "value": "2秒",
+                                "hidden": true
+                            }
+                        },
+                        "只打一层": {
+                            "克莱茵打灰首层复刷-战斗结束缓冲次数": {
+                                "value": "不进行缓冲"
+                            },
+                            "克莱茵打灰-通用可选项-乐土币刷满后停止任务": {
+                                "value": "No"
+                            },
+                            "克莱茵打灰-通用可选项-升满级后停止任务": {
+                                "value": "No"
+                            },
+                            "克莱茵打灰首层复刷的走路配置之————每次前进走多久": {
+                                "value": "就点一下"
+                            },
+                            "克莱茵打灰首层复刷的走路配置之————每次前进间隔": {
+                                "value": "2秒"
+                            }
+                        },
+                        "浅层序列": {
+                            "克莱茵打灰浅层序列女武神选择": {
+                                "value": "自行输入装甲名称",
+                                "branches": {
+                                    "自行输入装甲名称": {
+                                        "克莱茵打灰浅层序列女武神自行填写装甲名": {
+                                            "value": {
+                                                "克莱茵打灰浅层序列自行填写女武神装甲名": "识之律者"
+                                            }
+                                        }
+                                    },
+                                    "克莱茵打灰浅层序列女武神选择————直接选择": {
+                                        "克莱茵打灰浅层序列女武神选择———直接选择": {
+                                            "value": "浅层序列自选角色_镇x偃月叩晓",
+                                            "hidden": true
+                                        }
+                                    }
+                                },
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列是否使用试用女武神": {
+                                "value": "Yes",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-战斗逻辑": {
+                                "value": "通用-开环/人偶",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-难度选择": {
+                                "value": "浅层序列难度选择-不选",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-可升级时是否主动升级": {
+                                "value": "Yes",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-是否在准备出战界面检查女武神是否为选中": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-乐土币刷满后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-升满级后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "克莱茵打灰-出击后交棒往世乐土": {
+                    "value": "No"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "自动点击剧情跳过",
+            "item_id": "t_47f0702621bf4235b0865af2ec738efb",
+            "is_checked": false,
+            "task_option": {
+                "选择过剧情模式": {
+                    "value": "无视跳过正常过剧情-手动选择选项"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "Post-Action",
+            "item_id": "Post-Action",
+            "is_checked": true,
+            "task_option": {}
+        }
+    ],
+    "know_task": [
+        "崩坏三 启动！",
+        "家园资源领取",
+        "日常奖励领取-第一次",
+        "材料远征",
+        "家园远征派遣",
+        "家园打工",
+        "舰团每日委托",
+        "舰团保税仓库委托申请",
+        "舰团每周活跃奖励",
+        "模拟作战室-减负",
+        "后勤终端物品购买",
+        "每日40晶体核心",
+        "日常奖励领取-第二次",
+        "日常活跃专领",
+        "凭证奖励尝试领取",
+        "领取邮箱奖励",
+        "退出/关闭游戏"
+    ],
+    "global_options": {},
+    "bundle": "MAA_bbb",
+    "interface_task_list_materialized": true
+}

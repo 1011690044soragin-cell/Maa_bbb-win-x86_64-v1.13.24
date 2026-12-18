@@ -1,0 +1,699 @@
+{
+    "name": "单独运行",
+    "item_id": "c_72ef59c0f1464884a6c1fff9fe668522",
+    "tasks": [
+        {
+            "name": "PreTask",
+            "item_id": "PreTask",
+            "is_checked": true,
+            "task_option": {}
+        },
+        {
+            "name": "Controller",
+            "item_id": "Controller",
+            "is_checked": true,
+            "task_option": {
+                "controller_type": "桌面端",
+                "桌面端": {
+                    "hwnd": "4657172",
+                    "window_name": "崩坏3",
+                    "class_name": "UnityWndClass",
+                    "device_name": "崩坏3(4657172)"
+                }
+            }
+        },
+        {
+            "name": "Resource",
+            "item_id": "Resource",
+            "is_checked": true,
+            "task_option": {
+                "resource": "键鼠操作",
+                "setting_options": {}
+            }
+        },
+        {
+            "name": "克莱茵在线乐土打灰",
+            "item_id": "t_3ac172b28e5546f794c1a47073298c1a",
+            "is_checked": false,
+            "task_option": {
+                "克莱茵打灰-无限刷取": {
+                    "value": "No",
+                    "branches": {
+                        "No": {
+                            "克莱茵打灰-循环次数": {
+                                "value": {
+                                    "克莱茵打灰-次数循环": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "当进入时有正在进行的关卡": {
+                    "value": "停止任务并返回主菜单"
+                },
+                "要用什么刷等级": {
+                    "value": "只打一层",
+                    "branches": {
+                        "减负模式刷": {
+                            "克莱茵打灰减负模式战斗结束缓冲次数": {
+                                "value": "不进行缓冲",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-乐土币刷满后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-升满级后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰减负模式的走路配置之————每次前进走多久": {
+                                "value": "就点一下",
+                                "hidden": true
+                            },
+                            "克莱茵打灰减负模式的走路配置之————每次前进间隔": {
+                                "value": "2秒",
+                                "hidden": true
+                            }
+                        },
+                        "只打一层": {
+                            "克莱茵打灰首层复刷-战斗结束缓冲次数": {
+                                "value": "不进行缓冲"
+                            },
+                            "克莱茵打灰-通用可选项-乐土币刷满后停止任务": {
+                                "value": "No"
+                            },
+                            "克莱茵打灰-通用可选项-升满级后停止任务": {
+                                "value": "No"
+                            },
+                            "克莱茵打灰首层复刷的走路配置之————每次前进走多久": {
+                                "value": "就点一下"
+                            },
+                            "克莱茵打灰首层复刷的走路配置之————每次前进间隔": {
+                                "value": "2秒"
+                            }
+                        },
+                        "浅层序列": {
+                            "克莱茵打灰浅层序列女武神选择": {
+                                "value": "自行输入装甲名称",
+                                "branches": {
+                                    "自行输入装甲名称": {
+                                        "克莱茵打灰浅层序列女武神自行填写装甲名": {
+                                            "value": {
+                                                "克莱茵打灰浅层序列自行填写女武神装甲名": "识之律者"
+                                            }
+                                        }
+                                    },
+                                    "克莱茵打灰浅层序列女武神选择————直接选择": {
+                                        "克莱茵打灰浅层序列女武神选择———直接选择": {
+                                            "value": "浅层序列自选角色_镇x偃月叩晓",
+                                            "hidden": true
+                                        }
+                                    }
+                                },
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列是否使用试用女武神": {
+                                "value": "Yes",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-战斗逻辑": {
+                                "value": "通用-开环/人偶",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-难度选择": {
+                                "value": "浅层序列难度选择-不选",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-可升级时是否主动升级": {
+                                "value": "Yes",
+                                "hidden": true
+                            },
+                            "克莱茵打灰浅层序列-是否在准备出战界面检查女武神是否为选中": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-乐土币刷满后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            },
+                            "克莱茵打灰-通用可选项-升满级后停止任务": {
+                                "value": "No",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "克莱茵打灰-出击后交棒往世乐土": {
+                    "value": "No"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "往世乐土",
+            "item_id": "t_60d3225b8e8c4347bc0cba0fe9259049",
+            "is_checked": false,
+            "task_option": {
+                "往世乐土-关内角色": {
+                    "value": "窈窕谍影"
+                },
+                "往世乐土-关内流派": {
+                    "value": "往世乐土-深层序列-窈窕谍影-华裳"
+                },
+                "往世乐土-战前增益选择": {
+                    "value": "Yes",
+                    "branches": {
+                        "Yes": {
+                            "乐土-战前buff-1": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-2": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-3": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-4": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-5": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-6": {
+                                "value": "Yes"
+                            },
+                            "乐土-战前buff-7": {
+                                "value": "Yes"
+                            }
+                        }
+                    }
+                },
+                "往世乐土-真我刻印自选": {
+                    "value": {
+                        "真我刻印自选优先级_1": ""
+                    }
+                },
+                "往世乐土-商店处理策略": {
+                    "value": "乐土商店处理-绕过商店不购买"
+                },
+                "往世乐土-商店处理策略-安卓": {
+                    "value": "自动购买"
+                },
+                "往世乐土-刻印优先级自选": {
+                    "value": "Yes",
+                    "branches": {
+                        "Yes": {
+                            "乐土-道中刻印优先级_1": {
+                                "value": "乐土-道中刻印优先级1_全伤"
+                            },
+                            "乐土-道中刻印优先级_2": {
+                                "value": "乐土-道中刻印优先级2_双伤"
+                            },
+                            "乐土-道中刻印优先级_3": {
+                                "value": "乐土-道中刻印优先级3_易伤"
+                            },
+                            "乐土-道中刻印优先级_4": {
+                                "value": "乐土-道中刻印优先级4_回能"
+                            },
+                            "乐土-道中刻印优先级_5": {
+                                "value": "乐土-道中刻印优先级5_双上限"
+                            },
+                            "乐土-道中刻印优先级_6": {
+                                "value": "乐土-道中刻印优先级6_不启用"
+                            },
+                            "乐土-道中刻印优先级_7": {
+                                "value": "乐土-道中刻印优先级7_不启用"
+                            },
+                            "乐土-道中刻印优先级_8": {
+                                "value": "乐土-道中刻印优先级8_不启用"
+                            },
+                            "乐土-道中刻印优先级_9": {
+                                "value": "乐土-道中刻印优先级9_不启用"
+                            },
+                            "乐土-道中刻印优先级_10": {
+                                "value": "乐土-道中刻印优先级10_不启用"
+                            }
+                        }
+                    }
+                },
+                "往世乐土-门的选择优先级": {
+                    "value": "No",
+                    "branches": {
+                        "Yes": {
+                            "乐土-选门优先级_1": {
+                                "value": "乐土选门优先级-1-空梦",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_2": {
+                                "value": "乐土选门优先级-2-真我",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_3": {
+                                "value": "乐土选门优先级-3-浮生",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_4": {
+                                "value": "乐土选门优先级-4-鏖灭",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_5": {
+                                "value": "乐土选门优先级-5-黄金",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_6": {
+                                "value": "乐土选门优先级-6-戒律",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_7": {
+                                "value": "乐土选门优先级-7-繁星",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_8": {
+                                "value": "乐土选门优先级-8-天慧",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_9": {
+                                "value": "乐土选门优先级-9-螺旋",
+                                "hidden": true
+                            },
+                            "乐土-选门优先级_10": {
+                                "value": "乐土选门优先级-10-救世",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "往世乐土-禁用刻印": {
+                    "value": "无"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "洗词缀",
+            "item_id": "t_a1ce605b4da84ee5ab654eb5d23d8e65",
+            "is_checked": false,
+            "task_option": {
+                "严格模式": {
+                    "value": "Yes"
+                },
+                "需要词缀": {
+                    "value": {
+                        "输入词缀": "^(机械角色攻击提升\\d+|攻击提升\\d+)$"
+                    }
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "自动战斗",
+            "item_id": "t_0b14e419e6e74d66a104be341d6cf6c7",
+            "is_checked": false,
+            "task_option": {
+                "战斗逻辑-乐土": {
+                    "value": "通用战斗逻辑-开环/用人偶"
+                },
+                "自动战斗逻辑的战斗时特殊处理": {
+                    "value": "No",
+                    "branches": {
+                        "Yes": {
+                            "自动战斗逻辑的战斗时特殊处理_之花火大招": {
+                                "value": "No",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "自动战斗pro",
+            "item_id": "t_1e990c73fedb41af944d66809d7d978f",
+            "is_checked": true,
+            "task_option": {
+                "自动切换角色": {
+                    "value": "No"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "自动点击剧情跳过",
+            "item_id": "t_242b30588c354d3ca1c035e5fe431463",
+            "is_checked": false,
+            "task_option": {
+                "选择过剧情模式": {
+                    "value": "无视跳过正常过剧情-手动选择选项"
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "只是测试",
+            "item_id": "t_d7c9168052b249ba9f63e8f2584026e7",
+            "is_checked": false,
+            "task_option": {
+                "测试类型": {
+                    "value": "通知发送测试",
+                    "branches": {
+                        "包名测试": {
+                            "渠道服包名测试": {
+                                "value": "官服",
+                                "hidden": true
+                            }
+                        }
+                    }
+                },
+                "_speedrun_config": {
+                    "enabled": false,
+                    "force": false,
+                    "condition": {
+                        "type": "always",
+                        "period": "daily",
+                        "count": 1,
+                        "refresh_hour": 0,
+                        "weekdays": [
+                            1
+                        ],
+                        "days": [
+                            1
+                        ],
+                        "hour": 0,
+                        "expression": "0 9 * * *"
+                    },
+                    "action": {
+                        "type": "normal_run",
+                        "notify": false,
+                        "external_notify": false
+                    },
+                    "mode": "daily",
+                    "trigger": {
+                        "daily": {
+                            "hour_start": 0
+                        },
+                        "weekly": {
+                            "weekday": [
+                                1
+                            ],
+                            "hour_start": 0
+                        },
+                        "monthly": {
+                            "day": [
+                                1
+                            ],
+                            "hour_start": 0
+                        }
+                    },
+                    "run": {
+                        "count": 1,
+                        "min_interval_hours": 0
+                    }
+                }
+            }
+        },
+        {
+            "name": "Post-Action",
+            "item_id": "Post-Action",
+            "is_checked": true,
+            "task_option": {}
+        }
+    ],
+    "know_task": [
+        "克莱茵在线乐土打灰",
+        "往世乐土",
+        "洗词缀",
+        "自动战斗",
+        "自动战斗pro",
+        "自动点击剧情跳过",
+        "只是测试"
+    ],
+    "global_options": {},
+    "bundle": "MAA_bbb",
+    "interface_task_list_materialized": true
+}

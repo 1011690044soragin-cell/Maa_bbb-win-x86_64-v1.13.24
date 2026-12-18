@@ -1,0 +1,4 @@
+https://github.com/miaojiuqing/Maa_bbb.git
+be54a31ab03827a8c2c2773534843d8c8f09b68c
+feature/qte-auto-switch
+ 232724783340245a93e304c4209a4d0f34e78c2f assets/MaaCommonAssets (2327247)

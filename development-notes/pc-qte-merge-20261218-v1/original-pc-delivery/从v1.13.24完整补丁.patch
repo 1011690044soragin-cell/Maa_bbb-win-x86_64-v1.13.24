@@ -1,0 +1,2063 @@
+From 3cedd05b356c08e2dc50427bbfd569a242e6d235 Mon Sep 17 00:00:00 2001
+From: Maa QTE development <qte-dev@localhost>
+Date: Fri, 18 Dec 2026 22:56:37 +0900
+Subject: [PATCH 1/3] Add opt-in QTE switching to SuperstringCombat
+
+---
+ agent/custom/action/SuperstringCombat.py      | 137 ++++++-
+ .../profiles/superstring/teams/default.json   |   1 +
+ agent/custom/utils/SuperstringQte.py          | 224 ++++++++++++
+ docs/qte-calibration/README.md                |  17 +
+ .../qte-calibration/pipeline-qte.json.example |  78 ++++
+ docs/qte-calibration/team-qte.json.example    |  24 ++
+ tests/test_superstring_qte.py                 | 346 ++++++++++++++++++
+ 7 files changed, 819 insertions(+), 8 deletions(-)
+ create mode 100644 agent/custom/utils/SuperstringQte.py
+ create mode 100644 docs/qte-calibration/README.md
+ create mode 100644 docs/qte-calibration/pipeline-qte.json.example
+ create mode 100644 docs/qte-calibration/team-qte.json.example
+ create mode 100644 tests/test_superstring_qte.py
+
+diff --git a/agent/custom/action/SuperstringCombat.py b/agent/custom/action/SuperstringCombat.py
+index b8b6ed6..100ee47 100644
+--- a/agent/custom/action/SuperstringCombat.py
++++ b/agent/custom/action/SuperstringCombat.py
+@@ -8,10 +8,13 @@ from __future__ import annotations
+ 
+ import json
+ import time
++from collections import OrderedDict, deque
+ from pathlib import Path
+ 
+ from maa.custom_action import CustomAction
+ 
++from agent.custom.utils.SuperstringQte import QteConfig, QteState, observe, recognition_hit, validate_nodes
++
+ 
+ CONFIG_ROOT = Path(__file__).resolve().parents[1] / "profiles" / "superstring"
+ DEFAULT_TOUCH_ACTIONS = {
+@@ -38,7 +41,8 @@ def _read_json(path: Path) -> dict:
+ class SuperstringCombat(CustomAction):
+     def __init__(self):
+         super().__init__()
+-        self.states = {}
++        self.states = OrderedDict()
++        self._reported_qte_errors = deque(maxlen=32)
+ 
+     def _load_role(self, role, variant):
+         role_candidates = (
+@@ -101,6 +105,107 @@ class SuperstringCombat(CustomAction):
+             print(f"SuperstringCombat 点击失败：{type(exc).__name__}: {exc}", flush=True)
+             return False
+ 
++    def _state(self, task_id):
++        state = self.states.setdefault(task_id, {"index": 0, "last": {}})
++        self.states.move_to_end(task_id)
++        if len(self.states) > 64:
++            self.states.popitem(last=False)
++        return state
++
++    def _qte_error(self, message):
++        if message not in self._reported_qte_errors:
++            self._reported_qte_errors.append(message)
++            print(f"SuperstringCombat QTE 未启用：{message}", flush=True)
++
++    @staticmethod
++    def _qte_gap(state):
++        qte = state.get("qte_state")
++        if qte and qte.gap():
++            print(f"SuperstringCombat QTE：{qte.outcome}", flush=True)
++
++    @staticmethod
++    def _qte_image_root():
++        install = Path(__file__).resolve().parents[3]
++        packaged = install / "resource" / "base" / "image"
++        return packaged if packaged.is_dir() else install / "assets" / "resource" / "base" / "image"
++
++    def _qte_step(self, context, state, role, team, image, frame_started):
++        """Return None to fall through; True/False means this callback is handled."""
++        try:
++            config = QteConfig.parse(team.get("qte"))
++        except ValueError as exc:
++            self._qte_gap(state)
++            self._qte_error(str(exc))
++            return None
++        if config is None:
++            self._qte_gap(state)
++            return None
++        if team.get("rotation"):
++            self._qte_gap(state)
++            self._qte_error("不与固定 rotation 同时执行，保留固定轮转")
++            return None
++        shape = getattr(image, "shape", ())
++        if len(shape) < 2 or (shape[1], shape[0]) != config.size:
++            self._qte_gap(state)
++            self._qte_error(f"截图尺寸未标定，期望 {config.size}")
++            return None
++        if state.get("qte_config") != config:
++            state["qte_config"] = config
++            try:
++                validate_nodes(context, config, self._qte_image_root())
++                state["qte_valid"] = True
++            except ValueError as exc:
++                state["qte_valid"] = False
++                self._qte_error(str(exc))
++            self._qte_gap(state)
++        if not state.get("qte_valid"):
++            return None
++        if "qte_state" not in state:
++            state["qte_state"] = QteState()
++        qte = state["qte_state"]
++        cues = observe(context, config, image)
++        confirm_node = config.slots[qte.pending.slot - 1].confirm if qte.pending else None
++        confirmation = recognition_hit(context, confirm_node, image)
++        now = time.monotonic()
++        max_age = config.max_frame_age_ms / 1000
++        if context.tasker.stopping:
++            self._qte_gap(state)
++            return False
++        if now - frame_started > max_age:
++            self._qte_gap(state)
++            return None
++        previous_outcome = qte.outcome
++        target = qte.step(config, cues, now, confirmation)
++        if previous_outcome != qte.outcome:
++            print(f"SuperstringCombat QTE：{qte.outcome}", flush=True)
++        if target == 0:
++            return None
++        if target is None:
++            return True
++        action = f"switch_{target}"
++        point = role.get("touch_actions", {}).get(action) or DEFAULT_TOUCH_ACTIONS.get(action)
++        width, height = config.size
++        if (not isinstance(point, (tuple, list)) or len(point) != 2
++                or not all(type(v) is int for v in point)
++                or not (0 <= point[0] < width and 0 <= point[1] < height)):
++            qte.dispatched(config, target, now, False, False)
++            self._qte_error(f"{action} 坐标不在标定的截图范围内")
++            return None
++        confirm_node = config.slots[target - 1].confirm
++        before_click = recognition_hit(context, confirm_node, image)
++        if context.tasker.stopping:
++            self._qte_gap(state)
++            return False
++        if time.monotonic() - frame_started > max_age:
++            self._qte_gap(state)
++            return None
++        sent = self._click(context, point)
++        qte.dispatched(config, target, time.monotonic(), sent, before_click is False)
++        print(f"SuperstringCombat QTE 槽{target}：{qte.outcome}", flush=True)
++        # Even a failed click is a dispatched action for this callback. Do not
++        # follow it immediately with an attack: a failure need not prove no input.
++        return True
++
+     def _run_rotation(self, context, state, role_config, team_config, params, now):
+         """按队伍 rotation 分阶段执行，只有配置明确要求时才切换角色。"""
+         rotation = team_config.get("rotation")
+@@ -159,11 +264,10 @@ class SuperstringCombat(CustomAction):
+         raw = getattr(argv, "custom_action_param", None)
+         if isinstance(raw, str):
+             try:
+-                params = json.loads(raw or "{}")
++                raw = json.loads(raw or "{}")
+             except json.JSONDecodeError:
+-                params = {}
+-        else:
+-            params = raw if isinstance(raw, dict) else {}
++                raw = None
++        params = raw if isinstance(raw, dict) else {}
+ 
+         try:
+             role_config, team_config = self._load(params)
+@@ -171,12 +275,22 @@ class SuperstringCombat(CustomAction):
+             print(f"SuperstringCombat 配置错误：{exc}", flush=True)
+             return False
+ 
+-        task_id = getattr(getattr(argv, "task_detail", None), "task_id", "superstring")
+-        state = self.states.setdefault(task_id, {"index": 0, "last": {}})
+-        image = context.tasker.controller.post_screencap().wait().get()
++        task_id = getattr(getattr(argv, "task_detail", None), "task_id", None)
++        state = self._state(task_id)
++        if context.tasker.stopping:
++            self._qte_gap(state)
++            return False
++        frame_started = time.monotonic()
++        try:
++            image = context.tasker.controller.post_screencap().wait().get()
++        except Exception:
++            self._qte_gap(state)
++            return False
+         if image is None:
++            self._qte_gap(state)
+             return False
+         if not self._fighting(context, image):
++            self._qte_gap(state)
+             return True
+ 
+         actions = self._actions(role_config, team_config)
+@@ -184,6 +298,13 @@ class SuperstringCombat(CustomAction):
+             print("SuperstringCombat 没有可执行的动作", flush=True)
+             return False
+ 
++        if task_id is not None:
++            qte_result = self._qte_step(context, state, role_config, team_config, image, frame_started)
++            if qte_result is not None:
++                return qte_result
++        if context.tasker.stopping:
++            self._qte_gap(state)
++            return False
+         now = time.monotonic()
+         if team_config.get("rotation"):
+             try:
+diff --git a/agent/custom/profiles/superstring/teams/default.json b/agent/custom/profiles/superstring/teams/default.json
+index 4e3fe61..228a752 100644
+--- a/agent/custom/profiles/superstring/teams/default.json
++++ b/agent/custom/profiles/superstring/teams/default.json
+@@ -1,6 +1,7 @@
+ {
+   "name": "默认队伍",
+   "opening": [],
++  "qte": {"enabled": false},
+   "cycle": [
+     {"action": "weapon", "interval_ms": 1200},
+     {"action": "attack", "interval_ms": 180},
+diff --git a/agent/custom/utils/SuperstringQte.py b/agent/custom/utils/SuperstringQte.py
+new file mode 100644
+index 0000000..d99854a
+--- /dev/null
++++ b/agent/custom/utils/SuperstringQte.py
+@@ -0,0 +1,224 @@
++"""QTE evidence adapter and per-task policy; neither one sends controller input."""
++
++from dataclasses import dataclass, field
++from enum import Enum, auto
++from pathlib import Path, PurePosixPath, PureWindowsPath
++
++
++class Cue(Enum):
++    UNKNOWN = auto()
++    CLEAR = auto()
++    READY = auto()
++
++
++@dataclass(frozen=True)
++class SlotConfig:
++    ready: str
++    clear: str
++    confirm: str | None = None
++
++
++@dataclass(frozen=True)
++class QteConfig:
++    size: tuple[int, int]
++    slots: tuple[SlotConfig, SlotConfig]
++    ready_frames: int = 2
++    clear_frames: int = 2
++    confirm_timeout_ms: int = 750
++    cooldown_ms: int = 350
++    max_frame_age_ms: int = 500
++
++    @classmethod
++    def parse(cls, value):
++        if value is None:
++            return None
++        if not isinstance(value, dict) or type(value.get("enabled", False)) is not bool:
++            raise ValueError("qte 必须是含布尔 enabled 的对象")
++        if not value.get("enabled", False):
++            return None
++
++        def names(value, label, required=True):
++            if value is None and not required:
++                return None
++            if not isinstance(value, str) or not value or value.strip() != value:
++                raise ValueError(f"qte.{label} 必须是有效节点名")
++            return value
++
++        def integer(key, default, lo, hi):
++            val = value.get(key, default)
++            if type(val) is not int or not lo <= val <= hi:
++                raise ValueError(f"qte.{key} 必须是 {lo}–{hi} 的整数")
++            return val
++
++        size = value.get("frame_size")
++        if (not isinstance(size, list) or len(size) != 2
++                or any(type(n) is not int or not 1 <= n <= 4096 for n in size)):
++            raise ValueError("qte.frame_size 必须是已标定的 [宽,高]")
++        slots = value.get("slots")
++        if not isinstance(slots, dict) or set(slots) != {"1", "2"}:
++            raise ValueError("qte.slots 必须且只包含 1、2")
++        parsed = []
++        for index in ("1", "2"):
++            slot = slots[index]
++            if not isinstance(slot, dict):
++                raise ValueError(f"qte.slots.{index} 必须是对象")
++            parsed.append(SlotConfig(
++                names(slot.get("ready"), f"slots.{index}.ready"),
++                names(slot.get("clear"), f"slots.{index}.clear"),
++                names(slot.get("confirm"), f"slots.{index}.confirm", False),
++            ))
++        all_names = [name for slot in parsed for name in (slot.ready, slot.clear, slot.confirm) if name]
++        if len(set(all_names)) != len(all_names):
++            raise ValueError("qte 节点不能跨槽或跨用途复用")
++        return cls(
++            tuple(size), tuple(parsed),
++            ready_frames=integer("ready_frames", 2, 1, 8),
++            clear_frames=integer("clear_frames", 2, 1, 8),
++            confirm_timeout_ms=integer("confirm_timeout_ms", 750, 100, 3000),
++            cooldown_ms=integer("cooldown_ms", 350, 0, 5000),
++            max_frame_age_ms=integer("max_frame_age_ms", 500, 25, 2000),
++        )
++
++
++def _node_templates(context, name, size):
++    try:
++        node = context.get_node_data(name)
++        recognition = node["recognition"]
++        params = recognition["param"]
++        roi = params["roi"]
++        templates = params["template"]
++        w, h = size
++        if (recognition["type"] == "TemplateMatch" and node.get("enabled", True)
++                and not node.get("inverse", False)
++                and params.get("roi_offset", [0, 0, 0, 0]) == [0, 0, 0, 0]
++                and isinstance(roi, list) and len(roi) == 4 and all(type(v) is int for v in roi)
++                and 0 <= roi[0] < w and 0 <= roi[1] < h and 0 < roi[2] <= w - roi[0] and 0 < roi[3] <= h - roi[1]
++                and not (roi[2] == w and roi[3] == h)
++                and isinstance(templates, list) and templates and all(isinstance(t, str) and t for t in templates)):
++            return templates
++    except Exception:
++        # A node that can't be positively validated must never drive a click.
++        pass
++    raise ValueError(f"QTE 节点 {name} 缺失或不是已启用的带固定 ROI 的 TemplateMatch")
++
++
++def validate_nodes(context, config, image_root):
++    """Require a fixed ROI and real, distinct image files in the base resource."""
++    root = Path(image_root).resolve()
++    used_templates = set()
++    for slot in config.slots:
++        for name in (slot.ready, slot.clear, slot.confirm):
++            if not name:
++                continue
++            templates = set()
++            for template in _node_templates(context, name, config.size):
++                relative = PurePosixPath(template.replace("\\", "/"))
++                if relative.is_absolute() or PureWindowsPath(template).drive or ".." in relative.parts:
++                    raise ValueError(f"QTE 节点 {name} 的模板必须是相对于 base/image 的文件")
++                path = (root / relative).resolve()
++                if not path.is_relative_to(root) or not path.is_file():
++                    raise ValueError(f"QTE 节点 {name} 缺少模板文件：{template}")
++                templates.add(path)
++            if used_templates & templates:
++                raise ValueError(f"QTE 节点 {name} 与其他证据复用了模板")
++            used_templates |= templates
++
++
++def recognition_hit(context, name, image):
++    if not name:
++        return None
++    try:
++        result = context.run_recognition(name, image)
++        return None if result is None else bool(result.hit)
++    except Exception:
++        return None
++
++
++def observe(context, config, image):
++    cues = []
++    for slot in config.slots:
++        ready = recognition_hit(context, slot.ready, image)
++        clear = recognition_hit(context, slot.clear, image)
++        if ready is True and clear is False:
++            cues.append(Cue.READY)
++        elif clear is True and ready is False:
++            cues.append(Cue.CLEAR)
++        else:
++            cues.append(Cue.UNKNOWN)
++    return tuple(cues)
++
++
++@dataclass
++class SlotState:
++    armed: bool = True
++    ready_count: int = 0
++    clear_count: int = 0
++
++
++@dataclass
++class Pending:
++    slot: int
++    deadline: float
++    confirm_was_absent: bool
++
++
++@dataclass
++class QteState:
++    slots: tuple[SlotState, SlotState] = field(default_factory=lambda: (SlotState(), SlotState()))
++    pending: Pending | None = None
++    cooldown_until: float = 0.0
++    outcome: str | None = None
++
++    def gap(self):
++        """Break consecutive proof and cancel the wait, but keep consumed cue locks."""
++        for slot in self.slots:
++            slot.ready_count = slot.clear_count = 0
++        if self.pending is None:
++            return False
++        self.pending = None
++        self.outcome = "observation_lost_unconfirmed"
++        return True
++
++    def step(self, config, cues, now, confirmed=None):
++        """Return a switch slot (1/2), 0 for ordinary actions, or None to wait."""
++        for state, cue in zip(self.slots, cues):
++            state.ready_count = min(config.ready_frames, state.ready_count + 1) if cue is Cue.READY else 0
++            state.clear_count = min(config.clear_frames, state.clear_count + 1) if cue is Cue.CLEAR else 0
++            if self.pending is not None:
++                if cue is not Cue.CLEAR:
++                    state.armed = False
++            elif state.clear_count >= config.clear_frames:
++                state.armed = True
++        if self.pending is not None:
++            pending = self.pending
++            if now >= pending.deadline:
++                outcome = "timeout_unconfirmed"
++            elif pending.confirm_was_absent and confirmed is True:
++                outcome = "visually_confirmed"
++            elif self.slots[pending.slot - 1].clear_count >= config.clear_frames:
++                outcome = "cue_cleared_unconfirmed"
++            else:
++                return None
++            self.pending = None
++            self.outcome = outcome
++            # Frame after a switch may reflect slot reordering. Do not act on the
++            # most recent READY unless a subsequent independent CLEAR rearms it.
++            return 0
++        if now >= self.cooldown_until:
++            for index, state in enumerate(self.slots, 1):
++                if state.armed and state.ready_count >= config.ready_frames:
++                    return index
++        return 0
++
++    def dispatched(self, config, slot, now, succeeded, confirm_absent):
++        # The switch changes slot occupancy: consume both slots until each has
++        # CLEAR evidence collected *after* dispatch, even if one was CLEAR now.
++        for state in self.slots:
++            state.armed = False
++            state.ready_count = state.clear_count = 0
++        self.cooldown_until = now + config.cooldown_ms / 1000
++        if succeeded:
++            self.pending = Pending(slot, now + config.confirm_timeout_ms / 1000, confirm_absent)
++            self.outcome = "click_submitted"
++        else:
++            self.outcome = "controller_failed"
+diff --git a/docs/qte-calibration/README.md b/docs/qte-calibration/README.md
+new file mode 100644
+index 0000000..06e33af
+--- /dev/null
++++ b/docs/qte-calibration/README.md
+@@ -0,0 +1,17 @@
++# QTE 标定：真实素材未随分支提供
++
++这是**未标定示例**，默认关；不要把示例坐标、阈值或单元测试所生成的随机纹理当成游戏识别素材。旧队伍文件没有 `qte`、已有 `qte.enabled=false`，效果都一样：沿用原出招。该实现只接入安卓端的「超弦空间new」自定义出招表，不改旧战斗及乐土。固定 `rotation` 和 QTE 动态切换同时配置时，固定轮转仍生效，QTE 不执行。
++
++## 实际启用前
++
++1. 收集同一 Windows/MuMu 运行环境下、由 Maa 捕获的整帧（不要对截屏缩放），分别包含槽 1、槽 2 提示亮起和明确非活动状态。另留独立短录像覆盖同时亮、持续亮、亮灭、换人动画与战斗退出。先核实帧大小、Maa 的归一化坐标及两个实机点击点，不以 Windows 窗口的物理坐标直接替代。
++2. 从标定集分别裁出 `slot1-ready.png`、`slot1-clear.png`、`slot2-ready.png`、`slot2-clear.png`，用真实的正证据给出“亮”和“灭”，不要用“未匹配到亮”当“灭”。每个 PNG 文件必须独立。源码放在 `assets/resource/base/image/qte-local/`，安装包则为 `resource/base/image/qte-local/`。如果某个按钮暂无可靠的两类证据，保持禁用。
++3. 修改 `pipeline-qte.json.example` 中的 ROI 与阈值，把校验后的节点存为 `qte-local.json` 放在相应 `resource/base/pipeline/`（源码路径多一个 `assets/`）。生产四节点必须是启用的 `TemplateMatch`；不要用 `DirectHit`，不要共用模板。使用固定范围，不用全屏范围或动态 ROI；保持 `roi_offset` 为零。标定 PNG 不放在 `docs/`。
++4. 将 `team-qte.json.example` 中整个 `qte` 区块合并到实际使用的 `agent/custom/profiles/superstring/teams/default.json`（保留原 `opening`、`cycle`），确认分辨率和节点名一致。仅当全套必需文件齐全、离线回放已经核对后，才设 `enabled: true`。更换任何模板或改配置后，重新加载资源并开始新任务；节点校验在每个任务首次启用该配置时执行。
++5. 可选：若有独立证据能正面辨认换入前台的角色，在对应槽增加 `"confirm": "独立节点名"`，在同一管线和素材目录定义另一个独立模板。投递前确认节点明确未命中，之后的新鲜帧命中，才记录 `visually_confirmed`；没有独立证据时留空。灯灭或点击返回成功不等于换人已确认。
++
++## 调整与排查
++- 未知、互相矛盾或陈旧的观测不发 QTE 点击。同一次切换后两槽都要各自重新观察到连续明确暗态，否则不受理下一次亮起；可能错过紧邻提示，这是保守选择。
++- `ready_frames` / `clear_frames` 是连续回调帧数，不是已测毫秒；`cooldown_ms` 只限制下一次切人，`confirm_timeout_ms` 管理等待反馈，`max_frame_age_ms` 从请求截图开始算。原 Pipeline 中保留 `rate_limit:100`，不代表真的每 100 ms 拿到一帧。
++- `click_submitted` = 控制器返回成功；`cue_cleared_unconfirmed`、`timeout_unconfirmed` 或 `observation_lost_unconfirmed` 都不等于游戏已切换。控制器失败默认不重发当前持续提示；下一次正常战斗回调继续原出招位置。节流和恢复不重置武器冷却。
++- 先在独立已标注回放上核对判定，再在设备上复测延迟、停机和恢复。测试中的内存控制器不连接 Maa 前端、设备或游戏，也没有推导实机准确率或端到端延迟。
+diff --git a/docs/qte-calibration/pipeline-qte.json.example b/docs/qte-calibration/pipeline-qte.json.example
+new file mode 100644
+index 0000000..eadce48
+--- /dev/null
++++ b/docs/qte-calibration/pipeline-qte.json.example
+@@ -0,0 +1,78 @@
++{
++  "本地标定-QTE-槽1-ready": {
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          1168,
++          110,
++          80,
++          78
++        ],
++        "threshold": [
++          0.95
++        ],
++        "template": [
++          "qte-local/slot1-ready.png"
++        ]
++      }
++    }
++  },
++  "本地标定-QTE-槽1-clear": {
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          1168,
++          110,
++          80,
++          78
++        ],
++        "threshold": [
++          0.95
++        ],
++        "template": [
++          "qte-local/slot1-clear.png"
++        ]
++      }
++    }
++  },
++  "本地标定-QTE-槽2-ready": {
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          1168,
++          248,
++          80,
++          78
++        ],
++        "threshold": [
++          0.95
++        ],
++        "template": [
++          "qte-local/slot2-ready.png"
++        ]
++      }
++    }
++  },
++  "本地标定-QTE-槽2-clear": {
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          1168,
++          248,
++          80,
++          78
++        ],
++        "threshold": [
++          0.95
++        ],
++        "template": [
++          "qte-local/slot2-clear.png"
++        ]
++      }
++    }
++  }
++}
+diff --git a/docs/qte-calibration/team-qte.json.example b/docs/qte-calibration/team-qte.json.example
+new file mode 100644
+index 0000000..cdc2d0a
+--- /dev/null
++++ b/docs/qte-calibration/team-qte.json.example
+@@ -0,0 +1,24 @@
++{
++  "qte": {
++    "enabled": false,
++    "frame_size": [
++      1280,
++      720
++    ],
++    "ready_frames": 2,
++    "clear_frames": 2,
++    "cooldown_ms": 350,
++    "confirm_timeout_ms": 750,
++    "max_frame_age_ms": 500,
++    "slots": {
++      "1": {
++        "ready": "本地标定-QTE-槽1-ready",
++        "clear": "本地标定-QTE-槽1-clear"
++      },
++      "2": {
++        "ready": "本地标定-QTE-槽2-ready",
++        "clear": "本地标定-QTE-槽2-clear"
++      }
++    }
++  }
++}
+diff --git a/tests/test_superstring_qte.py b/tests/test_superstring_qte.py
+new file mode 100644
+index 0000000..1f1ae2c
+--- /dev/null
++++ b/tests/test_superstring_qte.py
+@@ -0,0 +1,346 @@
++"""Offline QTE tests: fake observations/clock plus native recognition on synthetic frames."""
++
++import json
++import tempfile
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++import numpy as np
++from PIL import Image
++
++from maa.controller import CustomController
++from maa.resource import Resource
++from maa.tasker import LoggingLevelEnum, Tasker
++
++from agent.custom.action.SuperstringCombat import SuperstringCombat
++from agent.custom.utils.SuperstringQte import Cue, QteConfig, observe, validate_nodes
++
++
++Tasker.set_stdout_level(LoggingLevelEnum.Off)
++
++QTE = {
++    "enabled": True,
++    "frame_size": [1280, 720],
++    "slots": {
++        "1": {"ready": "test-ready1", "clear": "test-clear1", "confirm": "test-confirm1"},
++        "2": {"ready": "test-ready2", "clear": "test-clear2"},
++    },
++    "ready_frames": 2,
++    "clear_frames": 2,
++    "confirm_timeout_ms": 500,
++    "cooldown_ms": 100,
++}
++SW1, SW2, ATTACK, WEAPON = (1208, 147), (1203, 285), (1173, 615), (1045, 512)
++
++
++class CallbackTests(unittest.TestCase):
++    def setUp(self):
++        self.action = SuperstringCombat()
++        self.controller = Mock()
++        self.image = np.zeros((720, 1280, 3), np.uint8)
++        self.argv = SimpleNamespace(custom_action_param={"role": "窈窕谍影", "variant": "standard", "team": "default"},
++                                    task_detail=SimpleNamespace(task_id=1))
++        self.role, self.team = self.action._load(self.argv.custom_action_param)
++        self.team["qte"] = json.loads(json.dumps(QTE))
++        directory = tempfile.TemporaryDirectory()
++        self.addCleanup(directory.cleanup)
++        self.image_root = Path(directory.name)
++        for name in ("test-ready1", "test-clear1", "test-confirm1", "test-ready2", "test-clear2", "duplicate"):
++            Image.new("RGB", (1, 1)).save(self.image_root / f"{name}.png")
++        self.action._qte_image_root = lambda: self.image_root
++        self.hud, self.now = True, 100.0
++        self.cues = (Cue.CLEAR, Cue.CLEAR)
++        self.confirm = False
++        self.context = SimpleNamespace(
++            tasker=SimpleNamespace(controller=self.controller, stopping=False),
++            get_node_data=Mock(side_effect=self.node),
++            run_recognition=Mock(side_effect=self.recognize),
++        )
++        self.controller.post_click.return_value.wait.return_value.succeeded = True
++
++    @staticmethod
++    def node(name):
++        return {"recognition": {"type": "TemplateMatch",
++                                "param": {"roi": [10, 10, 30, 30], "template": [name + ".png"]}}}
++
++    def recognize(self, name, image):
++        self.assertIs(image, self.image)
++        if name in ("战斗逻辑-战斗中", "角色战斗-生命HUD"):
++            return SimpleNamespace(hit=self.hud)
++        if name.startswith("test-confirm"):
++            return SimpleNamespace(hit=self.confirm)
++        cue = self.cues[int(name[-1]) - 1]
++        if cue is Cue.UNKNOWN:
++            return None
++        return SimpleNamespace(hit=(cue is Cue.READY) == name.startswith("test-ready"))
++
++    def tick(self, ms=100, cues=None, elapsed_ms=None):
++        self.now += ms / 1000
++        if cues is not None:
++            self.cues = cues
++        self.controller.post_screencap.return_value.wait.return_value.get.return_value = self.image
++        before = self.controller.post_click.call_count
++        stamp = self.now
++        clock = Mock(return_value=stamp) if elapsed_ms is None else Mock(side_effect=lambda: stamp if clock.call_count == 1 else stamp + elapsed_ms / 1000)
++        with patch.object(self.action, "_load", return_value=(self.role, self.team)), patch(
++                "agent.custom.action.SuperstringCombat.time.monotonic", clock):
++            outcome = self.action.run(self.context, self.argv)
++        clicks = [c.args for c in self.controller.post_click.call_args_list[before:]]
++        self.assertLessEqual(len(clicks), 1)
++        return outcome, clicks
++
++    def switches(self):
++        return [c.args for c in self.controller.post_click.call_args_list if c.args in (SW1, SW2)]
++
++    def state(self):
++        return self.action.states[self.argv.task_detail.task_id].get("qte_state")
++
++    def test_disabled_and_no_signal_preserve_attack_cooldown(self):
++        self.team["qte"]["enabled"] = False
++        self.assertEqual(self.tick(), (True, [WEAPON]))
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.assertEqual(self.tick(), (True, []))
++        self.assertFalse(self.context.get_node_data.called)
++        self.team["qte"]["enabled"] = True
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.assertEqual(self.switches(), [])
++
++    def test_slot_two_preempts_before_weapon_cooldown(self):
++        self.assertEqual(self.tick(), (True, [WEAPON]))
++        self.assertEqual(self.tick(cues=(Cue.CLEAR, Cue.READY)), (True, [ATTACK]))
++        self.assertEqual(self.tick(), (True, [SW2]))
++        self.assertLess(self.now - self.action.states[1]["last"]["weapon"], 1.2)
++
++    def test_priority_and_two_slot_suppression_then_fresh_clear_rearm(self):
++        self.tick(cues=(Cue.READY, Cue.READY))
++        self.assertEqual(self.tick(), (True, [SW1]))
++        self.assertEqual(self.tick(), (True, []))
++        self.tick(ms=600)
++        self.tick()
++        self.assertEqual(self.switches(), [SW1])
++        self.tick(cues=(Cue.CLEAR, Cue.CLEAR))
++        self.tick()
++        self.tick(cues=(Cue.CLEAR, Cue.READY))
++        self.assertEqual(self.tick(), (True, [SW2]))
++
++    def test_slot_reorder_requires_fresh_clear_even_if_slot_was_clear(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.tick(cues=(Cue.CLEAR, Cue.READY))
++        self.tick()
++        self.tick()
++        self.assertEqual(self.switches(), [SW1])
++        self.tick(cues=(Cue.CLEAR, Cue.CLEAR))
++        self.tick()
++        self.tick(cues=(Cue.CLEAR, Cue.READY))
++        self.tick()
++        self.assertEqual(self.switches(), [SW1, SW2])
++
++    def test_unknown_does_not_count_as_clear_or_keep_ready_streak(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick(cues=(Cue.UNKNOWN, Cue.CLEAR))
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.assertEqual(self.switches(), [])
++        self.tick()
++        self.tick(ms=600, cues=(Cue.UNKNOWN, Cue.UNKNOWN))
++        self.tick()
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.assertEqual(self.switches(), [SW1])
++
++    def test_affirmative_confirmation_vs_disappearance_and_timeout(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.confirm = True
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.assertEqual(self.state().outcome, "visually_confirmed")
++        # A pre-existing marker isn't evidence that a click changed the screen.
++        self.tick(cues=(Cue.CLEAR, Cue.CLEAR))
++        self.tick()
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.assertEqual(self.tick(), (True, []))
++        self.tick(cues=(Cue.CLEAR, Cue.CLEAR))
++        self.tick()
++        self.assertEqual(self.state().outcome, "cue_cleared_unconfirmed")
++        self.assertEqual(self.switches(), [SW1, SW1])
++
++    def test_click_failure_resumes_without_retry(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.controller.post_click.return_value.wait.return_value.succeeded = False
++        self.assertEqual(self.tick(), (True, [SW1]))
++        self.assertEqual(self.state().outcome, "controller_failed")
++        self.controller.post_click.return_value.wait.return_value.succeeded = True
++        self.tick(ms=200)
++        self.tick()
++        self.assertEqual(self.switches(), [SW1])
++        self.assertTrue(any(c.args == ATTACK for c in self.controller.post_click.call_args_list))
++
++    def test_timeout_resumes_ordinary_attack_and_logs_unconfirmed(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.assertEqual(self.tick(), (True, []))
++        self.assertEqual(self.tick(ms=500), (True, [ATTACK]))
++        self.assertEqual(self.state().outcome, "timeout_unconfirmed")
++        self.tick(ms=500)
++        self.assertEqual(self.switches(), [SW1])
++
++    def test_hud_loss_stop_and_missing_frame_do_not_replay(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.hud = False
++        self.assertEqual(self.tick(), (True, []))
++        self.assertEqual(self.state().outcome, "observation_lost_unconfirmed")
++        self.hud = True
++        self.context.tasker.stopping = True
++        self.assertEqual(self.tick(), (False, []))
++        self.context.tasker.stopping = False
++        previous_image = self.image
++        self.image = None
++        self.assertEqual(self.tick(), (False, []))
++        self.image = previous_image
++        self.tick()
++        self.tick()
++        self.assertEqual(self.switches(), [SW1])
++
++    def test_stale_or_wrong_size_frames_do_not_switch(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR), elapsed_ms=600)
++        self.tick(elapsed_ms=600)
++        self.image = np.zeros((720, 1175, 3), np.uint8)
++        self.tick()
++        self.tick()
++        self.assertEqual(self.switches(), [])
++
++    def test_invalid_or_missing_config_or_node_leaves_legacy_path(self):
++        self.team["qte"]["slots"]["1"]["ready"] = "test-clear1"
++        self.assertEqual(self.tick(cues=(Cue.READY, Cue.CLEAR)), (True, [WEAPON]))
++        self.assertFalse(self.context.get_node_data.called)
++        self.team["qte"] = json.loads(json.dumps(QTE))
++        self.context.get_node_data.return_value = None
++        self.context.get_node_data.side_effect = None
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.tick()
++        self.assertEqual(self.switches(), [])
++
++    def test_slot_state_isolated_by_task_and_bounded(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.tick()
++        self.argv.task_detail.task_id = 2
++        self.tick()
++        self.tick()
++        self.assertEqual(self.switches(), [SW1, SW1])
++        for task_id in range(3, 70):
++            self.argv.task_detail.task_id = task_id
++            self.tick(cues=(Cue.CLEAR, Cue.CLEAR))
++        self.assertEqual(len(self.action.states), 64)
++
++    def test_rotation_has_priority_over_unverified_qte_in_combined_config(self):
++        self.team["rotation"] = [{"switch": "switch_2", "role": "窈窕谍影", "cycle": ["attack"]}]
++        self.assertEqual(self.tick(cues=(Cue.READY, Cue.READY)), (True, [SW2]))
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.assertFalse(self.context.get_node_data.called)
++
++    def test_missing_task_id_disables_qte_without_breaking_legacy(self):
++        self.argv.task_detail.task_id = None
++        self.assertEqual(self.tick(cues=(Cue.READY, Cue.READY)), (True, [WEAPON]))
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.assertFalse(self.context.get_node_data.called)
++
++    def test_ambiguous_positive_evidence_is_unknown(self):
++        self.context.run_recognition.side_effect = lambda name, image: SimpleNamespace(hit=True)
++        self.assertEqual(observe(self.context, QteConfig.parse(QTE), self.image), (Cue.UNKNOWN, Cue.UNKNOWN))
++
++    def test_rejects_directhit_and_shared_template(self):
++        self.context.get_node_data.side_effect = lambda name: {"recognition": {"type": "DirectHit", "param": {}}}
++        with self.assertRaisesRegex(ValueError, "TemplateMatch"):
++            validate_nodes(self.context, QteConfig.parse(QTE), self.image_root)
++        self.context.get_node_data.side_effect = lambda name: self.node("duplicate")
++        with self.assertRaisesRegex(ValueError, "复用了模板"):
++            validate_nodes(self.context, QteConfig.parse(QTE), self.image_root)
++
++    def test_missing_template_fails_closed(self):
++        with tempfile.TemporaryDirectory() as empty:
++            self.action._qte_image_root = lambda: Path(empty)
++            self.assertEqual(self.tick(cues=(Cue.READY, Cue.READY)), (True, [WEAPON]))
++            self.assertEqual(self.tick(), (True, [ATTACK]))
++            self.assertEqual(self.switches(), [])
++            self.assertFalse(any(str(c.args[0]).startswith("test-") for c in self.context.run_recognition.call_args_list))
++
++
++class NativeTests(unittest.TestCase):
++    def test_real_maafw_matcher_and_callback_for_synthetic_slot2(self):
++        # No downloaded, inferred or mock game imagery. Stable seeded patterns
++        # are inserted into a synthetic screenshot served by a memory-only controller.
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            (root / "pipeline").mkdir()
++            (root / "image").mkdir()
++            rng = np.random.default_rng(45)
++            frame = np.zeros((720, 1280, 3), np.uint8)
++            pipeline = {"Entry": {"action": {
++                "type": "Custom", "param": {"custom_action": "SuperstringSyntheticQte"}
++            }, "pre_delay": 0, "post_delay": 0}}
++            config = json.loads(json.dumps(QTE))
++            config["ready_frames"] = 1
++            del config["slots"]["1"]["confirm"]
++            for name, x, y, paste in [
++                ("test-ready1", 1099, 125, False),
++                ("test-clear1", 1099, 125, True),
++                ("test-ready2", 1099, 260, True),
++                ("test-clear2", 1099, 260, False),
++                ("战斗逻辑-战斗中", 30, 25, True),
++            ]:
++                template = rng.integers(10, 245, size=(15, 15, 3), dtype=np.uint8)
++                Image.fromarray(template).save(root / "image" / f"{name}.png")
++                if paste:
++                    frame[y:y+15, x:x+15] = template
++                pipeline[name] = {"recognition": {"type": "TemplateMatch", "param": {
++                    "roi": [x-3, y-3, 23, 23], "threshold": [0.99], "template": [f"{name}.png"],
++                }}}
++            (root / "pipeline" / "synthetic.json").write_text(json.dumps(pipeline, ensure_ascii=False), encoding="utf-8")
++            clicks = []
++
++            class MemoryController(CustomController):
++                def connect(self):
++                    return True
++
++                def request_uuid(self):
++                    return "synthetic-qte-controller"
++
++                def screencap(self):
++                    return frame[:, :, ::-1].copy()  # Maa native images are BGR.
++
++                def get_features(self):
++                    return 0  # Use click, not touch_down/touch_up.
++
++                def click(self, x, y):
++                    return True  # Memory-only; sends no input to any device.
++
++            class Probe(SuperstringCombat):
++                @staticmethod
++                def _qte_image_root():
++                    return root / "image"
++
++                def _load(self, params):
++                    role, team = super()._load(params)
++                    team["qte"] = config
++                    return role, team
++
++                def _click(self, context, point):
++                    clicks.append(tuple(point))
++                    return super()._click(context, point)
++
++            resource, controller, tasker, probe = Resource(), MemoryController(), Tasker(), Probe()
++            self.assertTrue(resource.post_bundle(root).wait().succeeded)
++            self.assertTrue(resource.register_custom_action("SuperstringSyntheticQte", probe))
++            self.assertTrue(controller.post_connection().wait().succeeded)
++            self.assertTrue(tasker.bind(resource, controller))
++            self.assertTrue(tasker.post_task("Entry").wait().succeeded)
++            self.assertEqual(clicks, [SW2])
++            self.assertEqual(next(iter(probe.states.values()))["qte_state"].outcome, "click_submitted")
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.56.1
+
+
+From c3cb5c3ee935730accf28e4894a3af67bc147c2f Mon Sep 17 00:00:00 2001
+From: Maa QTE development <qte-dev@localhost>
+Date: Fri, 18 Dec 2026 22:58:36 +0900
+Subject: [PATCH 2/3] Harden QTE rearm, geometry and calibration checks
+
+---
+ agent/custom/action/SuperstringCombat.py |   4 +-
+ agent/custom/utils/SuperstringQte.py     |  35 ++++--
+ docs/qte-calibration/README.md           |   2 +-
+ tests/test_superstring_qte.py            | 134 +++++++++++++++++++++++
+ 4 files changed, 165 insertions(+), 10 deletions(-)
+
+diff --git a/agent/custom/action/SuperstringCombat.py b/agent/custom/action/SuperstringCombat.py
+index 100ee47..10071ae 100644
+--- a/agent/custom/action/SuperstringCombat.py
++++ b/agent/custom/action/SuperstringCombat.py
+@@ -183,12 +183,14 @@ class SuperstringCombat(CustomAction):
+         if target is None:
+             return True
+         action = f"switch_{target}"
+-        point = role.get("touch_actions", {}).get(action) or DEFAULT_TOUCH_ACTIONS.get(action)
++        touch_actions = role.get("touch_actions", {})
++        point = touch_actions.get(action, DEFAULT_TOUCH_ACTIONS.get(action)) if isinstance(touch_actions, dict) else None
+         width, height = config.size
+         if (not isinstance(point, (tuple, list)) or len(point) != 2
+                 or not all(type(v) is int for v in point)
+                 or not (0 <= point[0] < width and 0 <= point[1] < height)):
+             qte.dispatched(config, target, now, False, False)
++            qte.outcome = "invalid_switch_coordinate"
+             self._qte_error(f"{action} 坐标不在标定的截图范围内")
+             return None
+         confirm_node = config.slots[target - 1].confirm
+diff --git a/agent/custom/utils/SuperstringQte.py b/agent/custom/utils/SuperstringQte.py
+index d99854a..f74f1dd 100644
+--- a/agent/custom/utils/SuperstringQte.py
++++ b/agent/custom/utils/SuperstringQte.py
+@@ -4,6 +4,11 @@ from dataclasses import dataclass, field
+ from enum import Enum, auto
+ from pathlib import Path, PurePosixPath, PureWindowsPath
+ 
++from PIL import Image
++
++
++NORMALIZED_FRAME_SIZE = (1280, 720)
++
+ 
+ class Cue(Enum):
+     UNKNOWN = auto()
+@@ -52,8 +57,8 @@ class QteConfig:
+ 
+         size = value.get("frame_size")
+         if (not isinstance(size, list) or len(size) != 2
+-                or any(type(n) is not int or not 1 <= n <= 4096 for n in size)):
+-            raise ValueError("qte.frame_size 必须是已标定的 [宽,高]")
++                or any(type(n) is not int for n in size) or tuple(size) != NORMALIZED_FRAME_SIZE):
++            raise ValueError("qte.frame_size 仅支持已标定的 [1280,720]，不自动缩放")
+         slots = value.get("slots")
+         if not isinstance(slots, dict) or set(slots) != {"1", "2"}:
+             raise ValueError("qte.slots 必须且只包含 1、2")
+@@ -95,7 +100,7 @@ def _node_templates(context, name, size):
+                 and 0 <= roi[0] < w and 0 <= roi[1] < h and 0 < roi[2] <= w - roi[0] and 0 < roi[3] <= h - roi[1]
+                 and not (roi[2] == w and roi[3] == h)
+                 and isinstance(templates, list) and templates and all(isinstance(t, str) and t for t in templates)):
+-            return templates
++            return templates, tuple(roi[2:])
+     except Exception:
+         # A node that can't be positively validated must never drive a click.
+         pass
+@@ -104,20 +109,31 @@ def _node_templates(context, name, size):
+ 
+ def validate_nodes(context, config, image_root):
+     """Require a fixed ROI and real, distinct image files in the base resource."""
+-    root = Path(image_root).resolve()
++    try:
++        root = Path(image_root).resolve()
++    except (OSError, RuntimeError) as exc:
++        raise ValueError("QTE 无法定位 base/image 目录") from exc
+     used_templates = set()
+     for slot in config.slots:
+         for name in (slot.ready, slot.clear, slot.confirm):
+             if not name:
+                 continue
+             templates = set()
+-            for template in _node_templates(context, name, config.size):
++            template_files, (roi_w, roi_h) = _node_templates(context, name, config.size)
++            for template in template_files:
+                 relative = PurePosixPath(template.replace("\\", "/"))
+                 if relative.is_absolute() or PureWindowsPath(template).drive or ".." in relative.parts:
+                     raise ValueError(f"QTE 节点 {name} 的模板必须是相对于 base/image 的文件")
+-                path = (root / relative).resolve()
+-                if not path.is_relative_to(root) or not path.is_file():
+-                    raise ValueError(f"QTE 节点 {name} 缺少模板文件：{template}")
++                try:
++                    path = (root / relative).resolve()
++                    if not path.is_relative_to(root) or not path.is_file():
++                        raise ValueError(f"QTE 节点 {name} 缺少模板文件或模板不在 base/image：{template}")
++                    with Image.open(path) as image:
++                        if image.width > roi_w or image.height > roi_h:
++                            raise ValueError(f"QTE 节点 {name} 的模板超过 ROI：{template}")
++                        image.verify()
++                except (OSError, RuntimeError, SyntaxError, Image.DecompressionBombError) as exc:
++                    raise ValueError(f"QTE 节点 {name} 的模板无法读取：{template}") from exc
+                 templates.add(path)
+             if used_templates & templates:
+                 raise ValueError(f"QTE 节点 {name} 与其他证据复用了模板")
+@@ -203,6 +219,9 @@ class QteState:
+             self.outcome = outcome
+             # Frame after a switch may reflect slot reordering. Do not act on the
+             # most recent READY unless a subsequent independent CLEAR rearms it.
++            for state, cue in zip(self.slots, cues):
++                if cue is Cue.CLEAR and state.clear_count >= config.clear_frames:
++                    state.armed = True
+             return 0
+         if now >= self.cooldown_until:
+             for index, state in enumerate(self.slots, 1):
+diff --git a/docs/qte-calibration/README.md b/docs/qte-calibration/README.md
+index 06e33af..11c6b65 100644
+--- a/docs/qte-calibration/README.md
++++ b/docs/qte-calibration/README.md
+@@ -4,7 +4,7 @@
+ 
+ ## 实际启用前
+ 
+-1. 收集同一 Windows/MuMu 运行环境下、由 Maa 捕获的整帧（不要对截屏缩放），分别包含槽 1、槽 2 提示亮起和明确非活动状态。另留独立短录像覆盖同时亮、持续亮、亮灭、换人动画与战斗退出。先核实帧大小、Maa 的归一化坐标及两个实机点击点，不以 Windows 窗口的物理坐标直接替代。
++1. 收集同一 Windows/MuMu 运行环境下、由 Maa 捕获的归一化 1280×720 整帧（不要对截屏缩放），分别包含槽 1、槽 2 提示亮起和明确非活动状态。另留独立短录像覆盖同时亮、持续亮、亮灭、换人动画与战斗退出。先核实帧大小、Maa 的归一化坐标及两个实机点击点，不以 Windows 窗口的物理坐标直接替代。该版本的 QTE 不自动缩放；其他帧尺寸（就算也是 16:9）只保留原出招。
+ 2. 从标定集分别裁出 `slot1-ready.png`、`slot1-clear.png`、`slot2-ready.png`、`slot2-clear.png`，用真实的正证据给出“亮”和“灭”，不要用“未匹配到亮”当“灭”。每个 PNG 文件必须独立。源码放在 `assets/resource/base/image/qte-local/`，安装包则为 `resource/base/image/qte-local/`。如果某个按钮暂无可靠的两类证据，保持禁用。
+ 3. 修改 `pipeline-qte.json.example` 中的 ROI 与阈值，把校验后的节点存为 `qte-local.json` 放在相应 `resource/base/pipeline/`（源码路径多一个 `assets/`）。生产四节点必须是启用的 `TemplateMatch`；不要用 `DirectHit`，不要共用模板。使用固定范围，不用全屏范围或动态 ROI；保持 `roi_offset` 为零。标定 PNG 不放在 `docs/`。
+ 4. 将 `team-qte.json.example` 中整个 `qte` 区块合并到实际使用的 `agent/custom/profiles/superstring/teams/default.json`（保留原 `opening`、`cycle`），确认分辨率和节点名一致。仅当全套必需文件齐全、离线回放已经核对后，才设 `enabled: true`。更换任何模板或改配置后，重新加载资源并开始新任务；节点校验在每个任务首次启用该配置时执行。
+diff --git a/tests/test_superstring_qte.py b/tests/test_superstring_qte.py
+index 1f1ae2c..196fe66 100644
+--- a/tests/test_superstring_qte.py
++++ b/tests/test_superstring_qte.py
+@@ -1,6 +1,9 @@
+ """Offline QTE tests: fake observations/clock plus native recognition on synthetic frames."""
+ 
+ import json
++import runpy
++import subprocess
++import sys
+ import tempfile
+ import unittest
+ from pathlib import Path
+@@ -19,6 +22,7 @@ from agent.custom.utils.SuperstringQte import Cue, QteConfig, observe, validate_
+ 
+ 
+ Tasker.set_stdout_level(LoggingLevelEnum.Off)
++ROOT = Path(__file__).resolve().parents[1]
+ 
+ QTE = {
+     "enabled": True,
+@@ -138,6 +142,31 @@ class CallbackTests(unittest.TestCase):
+         self.tick()
+         self.assertEqual(self.switches(), [SW1, SW2])
+ 
++    def test_exact_clear_threshold_at_completion_rearms_fresh_next_episode(self):
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.assertEqual(self.tick(), (True, [SW1]))
++        self.assertEqual(self.tick(cues=(Cue.CLEAR, Cue.CLEAR)), (True, []))
++        self.assertNotIn(SW1, self.tick()[1])  # Finish only, no same-frame redispatch.
++        self.assertEqual(self.state().outcome, "cue_cleared_unconfirmed")
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.assertEqual(self.tick(), (True, [SW1]))
++
++    def test_other_ready_slot_remains_locked_at_confirmation_or_timeout(self):
++        for confirmed in (True, False):
++            with self.subTest(confirmed=confirmed):
++                self.argv.task_detail.task_id += 1
++                self.controller.post_click.reset_mock()
++                self.confirm = False
++                self.tick(cues=(Cue.READY, Cue.READY))
++                self.assertEqual(self.tick(), (True, [SW1]))
++                self.confirm = confirmed
++                self.tick(ms=100 if confirmed else 600, cues=(Cue.CLEAR, Cue.READY))
++                self.assertEqual(self.state().outcome,
++                                 "visually_confirmed" if confirmed else "timeout_unconfirmed")
++                self.tick(ms=600)
++                self.tick()
++                self.assertEqual(self.switches(), [SW1])
++
+     def test_unknown_does_not_count_as_clear_or_keep_ready_streak(self):
+         self.tick(cues=(Cue.READY, Cue.CLEAR))
+         self.tick(cues=(Cue.UNKNOWN, Cue.CLEAR))
+@@ -213,6 +242,13 @@ class CallbackTests(unittest.TestCase):
+         self.tick()
+         self.assertEqual(self.switches(), [])
+ 
++    def test_larger_16_by_9_geometry_does_not_reuse_1280_click_coordinates(self):
++        self.team["qte"]["frame_size"] = [1920, 1080]
++        self.image = np.zeros((1080, 1920, 3), np.uint8)
++        self.assertEqual(self.tick(cues=(Cue.READY, Cue.READY)), (True, [WEAPON]))
++        self.assertEqual(self.tick(), (True, [ATTACK]))
++        self.assertFalse(self.context.get_node_data.called)
++
+     def test_invalid_or_missing_config_or_node_leaves_legacy_path(self):
+         self.team["qte"]["slots"]["1"]["ready"] = "test-clear1"
+         self.assertEqual(self.tick(cues=(Cue.READY, Cue.CLEAR)), (True, [WEAPON]))
+@@ -268,8 +304,106 @@ class CallbackTests(unittest.TestCase):
+             self.assertEqual(self.switches(), [])
+             self.assertFalse(any(str(c.args[0]).startswith("test-") for c in self.context.run_recognition.call_args_list))
+ 
++    def test_invalid_role_switch_coordinate_never_falls_back(self):
++        for bad in ([], [False, 147], [5000, 147], None):
++            with self.subTest(bad=bad):
++                self.argv.task_detail.task_id += 1
++                self.role["touch_actions"]["switch_1"] = bad
++                self.tick(cues=(Cue.READY, Cue.CLEAR))
++                self.tick()
++                self.assertEqual(self.state().outcome, "invalid_switch_coordinate")
++        self.assertEqual(self.switches(), [])
++
++    def test_missing_role_switch_key_keeps_documented_default_coordinate(self):
++        del self.role["touch_actions"]["switch_1"]
++        self.tick(cues=(Cue.READY, Cue.CLEAR))
++        self.assertEqual(self.tick(), (True, [SW1]))
++
++    def test_template_traversal_symlink_corrupt_and_oversized_rejected(self):
++        config = QteConfig.parse(QTE)
++        for bad in ("../slot1.png", r"..\slot1.png", "/absolute.png", r"C:slot1.png"):
++            with self.subTest(bad=bad):
++                self.context.get_node_data.side_effect = lambda name: self.node(bad[:-4])
++                with self.assertRaisesRegex(ValueError, "相对于"):
++                    validate_nodes(self.context, config, self.image_root)
++        self.context.get_node_data.side_effect = self.node
++        path = self.image_root / "test-ready1.png"
++        path.write_text("not an image")
++        with self.assertRaisesRegex(ValueError, "无法读取"):
++            validate_nodes(self.context, config, self.image_root)
++        Image.new("RGB", (31, 31)).save(path)
++        with self.assertRaisesRegex(ValueError, "超过 ROI"):
++            validate_nodes(self.context, config, self.image_root)
++        with tempfile.TemporaryDirectory() as outside:
++            external_image = Path(outside) / path.name
++            Image.new("RGB", (1, 1)).save(external_image)
++            path.unlink()
++            try:
++                path.symlink_to(external_image)
++            except (OSError, NotImplementedError):
++                self.skipTest("当前环境不能创建符号链接；其余路径校验已执行")
++            with self.assertRaisesRegex(ValueError, "模板不在"):
++                validate_nodes(self.context, config, self.image_root)
++
+ 
+ class NativeTests(unittest.TestCase):
++    def test_packaged_layout_and_real_role_team_options_offline(self):
++        with tempfile.TemporaryDirectory() as directory:
++            install = Path(directory)
++            with patch.object(sys, "path", [str(ROOT / "tools"), *sys.path]), patch.object(
++                    sys, "argv", ["install.py", "synthetic-test", "win", "x64"]):
++                installer = runpy.run_path(str(ROOT / "tools/install.py"), run_name="qte_install_test")
++            installer_globals = installer["install_resource"].__globals__
++            installer_globals["install_path"] = install
++            # Test the real copy/layout helpers, not OCR model downloads.
++            installer_globals["configure_ocr_model"] = lambda: None
++            installer["install_resource"]()
++            installer["install_agent"]()
++            base = install / "resource" / "base"
++            task = json.loads((install / "tasks/周期性/超弦空间new.json").read_text(encoding="utf-8"))
++            examples = ROOT / "docs/qte-calibration"
++            team_example = json.loads((examples / "team-qte.json.example").read_text(encoding="utf-8"))
++            self.assertIsNone(QteConfig.parse(team_example["qte"]))
++            team_example["qte"]["enabled"] = True
++            config = QteConfig.parse(team_example["qte"])
++            pipeline_example = json.loads((examples / "pipeline-qte.json.example").read_text(encoding="utf-8"))
++            self.assertEqual(set(pipeline_example), {name for slot in config.slots for name in (slot.ready, slot.clear)})
++            for node in pipeline_example.values():
++                template = base / "image" / node["recognition"]["param"]["template"][0]
++                template.parent.mkdir(parents=True, exist_ok=True)
++                Image.new("RGB", (2, 2)).save(template)
++            (base / "pipeline/qte-packaged-fixture.json").write_text(
++                json.dumps(pipeline_example, ensure_ascii=False), encoding="utf-8")
++            resource = Resource()
++            self.assertTrue(resource.post_bundle(base).wait().succeeded)
++            role_case = task["option"]["超弦空间new-角色"]["cases"][0]
++            team_case = task["option"]["超弦空间new-配队"]["cases"][0]
++            self.assertTrue(resource.override_pipeline(role_case["pipeline_override"]))
++            self.assertTrue(resource.override_pipeline(team_case["pipeline_override"]))
++            entry = resource.get_node_data("超弦空间new-流程-已进入战斗")
++            self.assertEqual(entry["next"][0]["name"], "超弦空间new-战斗循环")
++            action = resource.get_node_data("超弦空间new-战斗循环")["action"]["param"]
++            self.assertEqual(action["custom_action"], "SuperstringCombat")
++            role, team = SuperstringCombat()._load(action["custom_action_param"])
++            self.assertEqual((role["character"], role["variant"], team["name"]), ("窈窕谍影", "standard", "默认队伍"))
++            self.assertIsNone(QteConfig.parse(team["qte"]))
++            validate_nodes(resource, config, base / "image")
++
++            # A clean child process prevents accidentally importing the checkout.
++            script = """
++import sys
++from pathlib import Path
++sys.path.insert(0, str(Path.cwd()))
++from agent.custom.action.SuperstringCombat import SuperstringCombat
++from agent.custom.utils import SuperstringQte
++assert Path(SuperstringQte.__file__).parent.is_relative_to(Path.cwd() / 'agent')
++assert SuperstringCombat._qte_image_root() == Path.cwd() / 'resource' / 'base' / 'image'
++assert SuperstringCombat()._load({})[1]['qte'] == {'enabled': False}
++"""
++            proc = subprocess.run([sys.executable, "-B", "-I", "-c", script],
++                                  cwd=install, capture_output=True, text=True, timeout=30)
++            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
++
+     def test_real_maafw_matcher_and_callback_for_synthetic_slot2(self):
+         # No downloaded, inferred or mock game imagery. Stable seeded patterns
+         # are inserted into a synthetic screenshot served by a memory-only controller.
+-- 
+2.56.1
+
+
+From 07106872d986ce9ab1367ca4ddfbdd687f7526ed Mon Sep 17 00:00:00 2001
+From: Maa QTE development <qte-dev@localhost>
+Date: Sat, 19 Dec 2026 00:11:18 +0900
+Subject: [PATCH 3/3] Route opt-in desktop Abyss QTE through native key actions
+
+---
+ agent/CustomFile.py                           |   6 +
+ agent/custom/action/DesktopSuperstringQte.py  | 183 ++++++++++
+ .../profiles/superstring/desktop_qte.json     |   5 +
+ .../PC-QTE.json"                              |  59 ++++
+ ...\345\274\246\347\251\272\351\227\264.json" |  17 +
+ docs/qte-calibration-pc/README.md             |  11 +
+ .../desktop-qte.json.example                  |  24 ++
+ .../pipeline-qte-pc.json.example              |  82 +++++
+ tests/test_desktop_superstring_qte.py         | 325 ++++++++++++++++++
+ 9 files changed, 712 insertions(+)
+ create mode 100644 agent/custom/action/DesktopSuperstringQte.py
+ create mode 100644 agent/custom/profiles/superstring/desktop_qte.json
+ create mode 100644 "assets/resource/resource_win32/pipeline/\345\221\250\346\234\237\346\200\247\344\273\273\345\212\241/\350\266\205\345\274\246\347\251\272\351\227\264/PC-QTE.json"
+ create mode 100644 docs/qte-calibration-pc/README.md
+ create mode 100644 docs/qte-calibration-pc/desktop-qte.json.example
+ create mode 100644 docs/qte-calibration-pc/pipeline-qte-pc.json.example
+ create mode 100644 tests/test_desktop_superstring_qte.py
+
+diff --git a/agent/CustomFile.py b/agent/CustomFile.py
+index cb750b8..769959f 100644
+--- a/agent/CustomFile.py
++++ b/agent/CustomFile.py
+@@ -20,6 +20,7 @@ from agent.custom.action.Role.CharacterCombat import CharacterCombat
+ from agent.custom.action.ElysianRun import AssistantElysianRun, ElysianPause
+ from agent.custom.action.ElysianBuffSync import ElysianBuffSync
+ from agent.custom.action.SuperstringCombat import SuperstringCombat
++from agent.custom.action.DesktopSuperstringQte import DesktopSuperstringQte
+ from agent.custom.action.ElysianIntegration import (
+     ElysianConfigure,
+     ElysianInStage,
+@@ -75,6 +76,11 @@ class SuperstringCombat_Cls(SuperstringCombat):
+     pass
+ 
+ 
++@AgentServer.custom_action("DesktopSuperstringQte")
++class DesktopSuperstringQte_Cls(DesktopSuperstringQte):
++    pass
++
++
+ @AgentServer.custom_action("Notice")
+ class Notice_Cls(Notice):
+     def __init__(self):
+diff --git a/agent/custom/action/DesktopSuperstringQte.py b/agent/custom/action/DesktopSuperstringQte.py
+new file mode 100644
+index 0000000..d905d5a
+--- /dev/null
++++ b/agent/custom/action/DesktopSuperstringQte.py
+@@ -0,0 +1,183 @@
++"""Opt-in Windows Abyss adapter: reuse QTE policy, dispatch only native key actions."""
++
++import json
++import time
++from collections import OrderedDict, deque
++from pathlib import Path
++
++from maa.custom_action import CustomAction
++
++from agent.custom.utils.SuperstringQte import QteConfig, QteState, observe, recognition_hit, validate_nodes
++
++
++PROJECT_ROOT = Path(__file__).resolve().parents[3]
++PROFILE_PATH = Path(__file__).resolve().parents[1] / "profiles" / "superstring" / "desktop_qte.json"
++STOCK = "超限空间战斗-不切人-乱打战斗逻辑-战中"
++KEY_NODES = {
++    1: ("超弦空间-PC-QTE-按1", (49,)),
++    2: ("超弦空间-PC-QTE-按2", (50,)),
++}
++NORMAL_KEYS = (84, 81, 69, 70, 74)  # Stock PC Abyss T/Q/E/F/J.
++CALIBRATION_PREFIX = "超弦空间-PC-QTE-本地标定-"
++
++
++class DesktopSuperstringQte(CustomAction):
++    def __init__(self):
++        super().__init__()
++        self.states = OrderedDict()
++        self._reported = deque(maxlen=32)
++
++    @staticmethod
++    def _image_root():
++        installed = PROJECT_ROOT / "resource" / "resource_win32" / "image"
++        return installed if installed.parent.is_dir() else PROJECT_ROOT / "assets" / "resource" / "resource_win32" / "image"
++
++    @staticmethod
++    def _load():
++        profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
++        if not isinstance(profile, dict):
++            raise ValueError("PC QTE 档案必须是对象")
++        config = QteConfig.parse(profile.get("qte"))
++        if config and any(not name.startswith(CALIBRATION_PREFIX)
++                          for slot in config.slots for name in (slot.ready, slot.clear, slot.confirm) if name):
++            raise ValueError(f"PC QTE 只接受 {CALIBRATION_PREFIX} 节点，不能套用安卓档案")
++        return config
++
++    def _error(self, message):
++        if message not in self._reported:
++            self._reported.append(message)
++            print(f"DesktopSuperstringQte: {message}", flush=True)
++
++    def _state(self, task_id):
++        if task_id is None:
++            return None
++        if task_id not in self.states:
++            self.states[task_id] = {"qte": QteState()}
++        self.states.move_to_end(task_id)
++        if len(self.states) > 64:
++            self.states.popitem(last=False)
++        return self.states[task_id]
++
++    @staticmethod
++    def _gap(entry):
++        if entry:
++            entry.pop("last_observation", None)
++            if entry["qte"].gap():
++                print(f"DesktopSuperstringQte: {entry['qte'].outcome}", flush=True)
++
++    @staticmethod
++    def _keys_match(context, name, expected):
++        try:
++            node = context.get_node_data(name)
++            if not isinstance(node, dict) or not node.get("enabled", True):
++                return False
++            action = node["action"]
++            if action["type"] != "ClickKey":
++                return False
++            keys = action["param"]["key"]
++            if type(keys) is int:
++                keys = [keys]
++            return (isinstance(keys, (list, tuple))
++                    and all(type(key) is int for key in keys) and tuple(keys) == expected)
++        except (TypeError, KeyError, AttributeError, RuntimeError, OSError):
++            return False
++
++    @staticmethod
++    def _issue(context, name):
++        if context.tasker.stopping:
++            return False
++        try:
++            result = context.run_action(name)
++            return bool(result is not None and result.success)
++        except Exception as exc:
++            print(f"DesktopSuperstringQte: {name} 失败：{type(exc).__name__}: {exc}", flush=True)
++            return False
++
++    def _stock(self, context, started, max_age):
++        if context.tasker.stopping:
++            return False
++        if not self._keys_match(context, STOCK, NORMAL_KEYS):
++            self._error("PC 原出招节点不存在或不是预期的 ClickKey T/Q/E/F/J")
++            return False
++        if time.monotonic() - started > max_age:
++            return True
++        return self._issue(context, STOCK)
++
++    def run(self, context, argv):
++        entry = self._state(getattr(getattr(argv, "task_detail", None), "task_id", None))
++        if context.tasker.stopping:
++            self._gap(entry)
++            return False
++        started = time.monotonic()
++        try:
++            frame = context.tasker.controller.post_screencap().wait().get()
++        except Exception:
++            frame = None
++        if frame is None:
++            self._gap(entry)
++            return False
++        # Re-check the stock PC HUD on the fresh frame used for QTE, not an
++        # earlier callback's hint and not an Android HUD.
++        if recognition_hit(context, STOCK, frame) is not True:
++            self._gap(entry)
++            return not context.tasker.stopping
++        if context.tasker.stopping:
++            self._gap(entry)
++            return False
++        try:
++            config = self._load()
++        except (OSError, ValueError) as exc:
++            self._error(f"PC QTE 档案无效，保留不切人出招：{exc}")
++            config = None
++        max_age = config.max_frame_age_ms / 1000 if config else 0.5
++        if not entry or not config or getattr(frame, "shape", ())[:2] != (720, 1280):
++            self._gap(entry)
++            return self._stock(context, started, max_age)
++        if entry.get("config") != config:
++            entry["config"] = config
++            self._gap(entry)
++            try:
++                validate_nodes(context, config, self._image_root())
++                entry["valid"] = True
++            except ValueError as exc:
++                self._error(f"PC QTE 标定不可用，保留不切人出招：{exc}")
++                entry["valid"] = False
++        if not entry["valid"]:
++            return self._stock(context, started, max_age)
++
++        state = entry["qte"]
++        cues = observe(context, config, frame)
++        confirm_node = config.slots[state.pending.slot - 1].confirm if state.pending else None
++        confirmation = recognition_hit(context, confirm_node, frame)
++        now = time.monotonic()
++        if context.tasker.stopping or now - started > max_age:
++            self._gap(entry)
++            return not context.tasker.stopping
++        # The outer battle HUD may stop calling us between rooms. Do not
++        # assemble a "consecutive" streak from observations across that gap.
++        previous = entry.get("last_observation")
++        if previous is not None and now - previous > max_age:
++            self._gap(entry)
++        entry["last_observation"] = now
++        prior = state.outcome
++        target = state.step(config, cues, now, confirmation)
++        if prior != state.outcome:
++            print(f"DesktopSuperstringQte: {state.outcome}", flush=True)
++        if target == 0:
++            return self._stock(context, started, max_age)
++        if target is None:
++            return True
++        name, keys = KEY_NODES[target]
++        if not self._keys_match(context, name, keys):
++            state.dispatched(config, target, now, False, False)
++            state.outcome = "invalid_key_node"
++            self._error(f"槽{target} 不是预期的单键 ClickKey，保留不切人出招")
++            return self._stock(context, started, max_age)
++        before = recognition_hit(context, config.slots[target - 1].confirm, frame)
++        if context.tasker.stopping or time.monotonic() - started > max_age:
++            self._gap(entry)
++            return not context.tasker.stopping
++        sent = self._issue(context, name)
++        state.dispatched(config, target, time.monotonic(), sent, before is False)
++        print(f"DesktopSuperstringQte: 槽{target} {state.outcome}", flush=True)
++        return not context.tasker.stopping
+diff --git a/agent/custom/profiles/superstring/desktop_qte.json b/agent/custom/profiles/superstring/desktop_qte.json
+new file mode 100644
+index 0000000..772f15b
+--- /dev/null
++++ b/agent/custom/profiles/superstring/desktop_qte.json
+@@ -0,0 +1,5 @@
++{
++  "qte": {
++    "enabled": false
++  }
++}
+diff --git "a/assets/resource/resource_win32/pipeline/\345\221\250\346\234\237\346\200\247\344\273\273\345\212\241/\350\266\205\345\274\246\347\251\272\351\227\264/PC-QTE.json" "b/assets/resource/resource_win32/pipeline/\345\221\250\346\234\237\346\200\247\344\273\273\345\212\241/\350\266\205\345\274\246\347\251\272\351\227\264/PC-QTE.json"
+new file mode 100644
+index 0000000..2eb7a69
+--- /dev/null
++++ "b/assets/resource/resource_win32/pipeline/\345\221\250\346\234\237\346\200\247\344\273\273\345\212\241/\350\266\205\345\274\246\347\251\272\351\227\264/PC-QTE.json"
+@@ -0,0 +1,59 @@
++{
++    "超弦空间-PC-QTE-战中": {
++        "recognition": {
++            "type": "TemplateMatch",
++            "param": {
++                "roi": [
++                    0,
++                    54,
++                    83,
++                    150
++                ],
++                "green_mask": true,
++                "template": [
++                    "周期性任务/超弦空间/超弦空间-战斗中.png"
++                ]
++            }
++        },
++        "action": {
++            "type": "Custom",
++            "param": {
++                "custom_action": "DesktopSuperstringQte"
++            }
++        },
++        "pre_delay": 0,
++        "post_delay": 0,
++        "rate_limit": 100,
++        "next": [
++            "超弦空间-死人了退出任务",
++            "超弦空间-战斗结束-胜利",
++            "超弦空间-PC-QTE-战中",
++            "[JumpBack]处于花火大招中",
++            "超弦空间-已进入战斗"
++        ]
++    },
++    "超弦空间-PC-QTE-按1": {
++        "action": {
++            "type": "ClickKey",
++            "param": {
++                "key": [
++                    49
++                ]
++            }
++        },
++        "pre_delay": 0,
++        "post_delay": 0
++    },
++    "超弦空间-PC-QTE-按2": {
++        "action": {
++            "type": "ClickKey",
++            "param": {
++                "key": [
++                    50
++                ]
++            }
++        },
++        "pre_delay": 0,
++        "post_delay": 0
++    }
++}
+diff --git "a/assets/tasks/\345\221\250\346\234\237\346\200\247/\350\266\205\345\274\246\347\251\272\351\227\264.json" "b/assets/tasks/\345\221\250\346\234\237\346\200\247/\350\266\205\345\274\246\347\251\272\351\227\264.json"
+index b156756..55112a7 100644
+--- "a/assets/tasks/\345\221\250\346\234\237\346\200\247/\350\266\205\345\274\246\347\251\272\351\227\264.json"
++++ "b/assets/tasks/\345\221\250\346\234\237\346\200\247/\350\266\205\345\274\246\347\251\272\351\227\264.json"
+@@ -220,6 +220,23 @@
+                             ]
+                         }
+                     }
++                },
++                {
++                    "name": "PC QTE 自动切人（需标定）",
++                    "pipeline_override": {
++                        "超弦空间-已进入战斗": {
++                            "next": [
++                                "超弦空间-死人了退出任务",
++                                "超弦空间-PC-QTE-战中",
++                                "超弦空间-战斗结束-胜利",
++                                "[JumpBack]超弦空间-暂停力",
++                                "[JumpBack]超弦空间-推荐特性",
++                                "超弦空间-已进入编队界面",
++                                "超弦空间-已进入超弦空间榜单界面",
++                                "[JumpBack]超弦空间-或许是大招动画-空任务"
++                            ]
++                        }
++                    }
+                 }
+             ],
+             "default_case": "切人的通用战斗逻辑"
+diff --git a/docs/qte-calibration-pc/README.md b/docs/qte-calibration-pc/README.md
+new file mode 100644
+index 0000000..6286975
+--- /dev/null
++++ b/docs/qte-calibration-pc/README.md
+@@ -0,0 +1,11 @@
++# Windows 桌面端 QTE：仅供标定的示例
++
++**当前真实识别关闭。** 本目录的 `.example` 不会被 Maa 自动加载。Pipeline 的 `roi: [0,0,0,0]` 是故意无效的占位符，节点也故意关闭。不能照抄模板路径、把局部截图直接当坐标、拿冷却完成当 QTE，或用槽 2 素材假装槽 1。
++
++1. 在原生 Windows 游戏、相同 Maa 控制器和截图后端导出 **1280×720 实际识别整帧**。1600×900 窗口虽是 16:9，但实际 Maa 帧必须核对，不按配置猜缩放。至少提供「仅槽 1 触发」「仅槽 2 触发」「两槽都未触发（最好包含普通技能转好）」三种整帧；另用不同战斗的正负样本、切换录像验证，不用标定图自己证明准确率。确认实际默认数字键 1/2 未被重映射。
++2. 分别裁两槽的 READY/CLEAR **明确视觉特征**，得到四个不同的 PNG。放于源码的 `assets/resource/resource_win32/image/qte-pc-local/`，或运行目录的 `resource/resource_win32/image/qte-pc-local/`。缺任一必要证据不要启用，识别不到 READY 不等于 CLEAR。若使用独立切换确认模板，另加 `confirm` 节点，必须独立于亮／灭特征，且不能把点击返回成功说成实际换人。
++3. 在 `resource_win32/pipeline/` 下创建 PC 标定本地 JSON（源码路径多一个 `assets/resource/` 前缀，完整路径是 `assets/resource/resource_win32/pipeline/`）。从 `pipeline-qte-pc.json.example` 抄结构，而不抄无效坐标：填写各槽真实 ROI、验证阈值、保持节点名前缀 `超弦空间-PC-QTE-本地标定-`；检查模板存在，确认后把这些节点设为 `enabled: true`。不要改原版 PC/安卓战中模板。
++4. 将队伍式设置写入 PC 专用 `agent/custom/profiles/superstring/desktop_qte.json`（不是安卓 `teams/default.json`）。仅在数据验证完成后把 `qte.enabled` 设为 `true`，重新加载资源并启动新任务。
++5. 原生 PC 的「周期性 → 超弦空间(深渊) → 战斗逻辑」选「PC QTE 自动切人（需标定）」。原默认还是「切人的通用战斗逻辑」；若只想保留旧行为，不必改原选择。新模式未标定时不是旧的自动乱切人，而是只走原不切人 T/Q/E/F/J（保持该旧节点的真实键值，不声称适配所有自定义键位）。它不会串用安卓坐标或切人的触屏动作。
++
++QTE 只发单一 PC ClickKey 1/2。切换无确认会超时恢复；两个槽须各自稳定识别到 CLEAR 后才接受下一次触发。超出有效帧年龄或两帧间长间断时，停止使用旧连续判定。当前源码切换机制已用合成画面、内存模拟键盘验证；没有真实识别阈值、触发时延或 Windows 游戏验证报告。
+diff --git a/docs/qte-calibration-pc/desktop-qte.json.example b/docs/qte-calibration-pc/desktop-qte.json.example
+new file mode 100644
+index 0000000..076dd73
+--- /dev/null
++++ b/docs/qte-calibration-pc/desktop-qte.json.example
+@@ -0,0 +1,24 @@
++{
++  "qte": {
++    "enabled": false,
++    "frame_size": [
++      1280,
++      720
++    ],
++    "ready_frames": 2,
++    "clear_frames": 2,
++    "confirm_timeout_ms": 750,
++    "cooldown_ms": 350,
++    "max_frame_age_ms": 500,
++    "slots": {
++      "1": {
++        "ready": "超弦空间-PC-QTE-本地标定-1-ready",
++        "clear": "超弦空间-PC-QTE-本地标定-1-clear"
++      },
++      "2": {
++        "ready": "超弦空间-PC-QTE-本地标定-2-ready",
++        "clear": "超弦空间-PC-QTE-本地标定-2-clear"
++      }
++    }
++  }
++}
+diff --git a/docs/qte-calibration-pc/pipeline-qte-pc.json.example b/docs/qte-calibration-pc/pipeline-qte-pc.json.example
+new file mode 100644
+index 0000000..ad426ba
+--- /dev/null
++++ b/docs/qte-calibration-pc/pipeline-qte-pc.json.example
+@@ -0,0 +1,82 @@
++{
++  "超弦空间-PC-QTE-本地标定-1-ready": {
++    "enabled": false,
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          0,
++          0,
++          0,
++          0
++        ],
++        "template": [
++          "qte-pc-local/slot1-ready.png"
++        ],
++        "threshold": [
++          0.95
++        ]
++      }
++    }
++  },
++  "超弦空间-PC-QTE-本地标定-1-clear": {
++    "enabled": false,
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          0,
++          0,
++          0,
++          0
++        ],
++        "template": [
++          "qte-pc-local/slot1-clear.png"
++        ],
++        "threshold": [
++          0.95
++        ]
++      }
++    }
++  },
++  "超弦空间-PC-QTE-本地标定-2-ready": {
++    "enabled": false,
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          0,
++          0,
++          0,
++          0
++        ],
++        "template": [
++          "qte-pc-local/slot2-ready.png"
++        ],
++        "threshold": [
++          0.95
++        ]
++      }
++    }
++  },
++  "超弦空间-PC-QTE-本地标定-2-clear": {
++    "enabled": false,
++    "recognition": {
++      "type": "TemplateMatch",
++      "param": {
++        "roi": [
++          0,
++          0,
++          0,
++          0
++        ],
++        "template": [
++          "qte-pc-local/slot2-clear.png"
++        ],
++        "threshold": [
++          0.95
++        ]
++      }
++    }
++  }
++}
+diff --git a/tests/test_desktop_superstring_qte.py b/tests/test_desktop_superstring_qte.py
+new file mode 100644
+index 0000000..daa7ba8
+--- /dev/null
++++ b/tests/test_desktop_superstring_qte.py
+@@ -0,0 +1,325 @@
++"""Windows resource + native keyboard-action regression, no Win32 device required."""
++
++import ast
++import tempfile
++import time
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock, patch
++
++import jsonc
++import numpy as np
++from PIL import Image
++
++from maa.controller import CustomController
++from maa.resource import Resource
++from maa.tasker import LoggingLevelEnum, Tasker
++
++from agent.custom.action.DesktopSuperstringQte import (
++    CALIBRATION_PREFIX, KEY_NODES, NORMAL_KEYS, STOCK, DesktopSuperstringQte,
++)
++from agent.custom.utils.SuperstringQte import Cue, QteConfig
++
++
++ROOT = Path(__file__).resolve().parents[1]
++RESOURCE = ROOT / "assets/resource"
++PC_ENTRY = "超弦空间-PC-QTE-战中"
++TASK = "超弦空间-已进入战斗"
++OPTION = "超限空间战斗逻辑"
++NEW_CASE = "PC QTE 自动切人（需标定）"
++CASE_CONFIG = jsonc.loads((ROOT / "assets/tasks/周期性/超弦空间.json").read_text(encoding="utf-8"))
++Tasker.set_stdout_level(LoggingLevelEnum.Off)
++
++
++def calibration(ready_frames=2):
++    return QteConfig.parse({"enabled": True, "frame_size": [1280, 720],
++                            "ready_frames": ready_frames, "clear_frames": 2, "confirm_timeout_ms": 500,
++                            "slots": {
++                                str(i): {kind: f"{CALIBRATION_PREFIX}{i}-{kind}" for kind in ("ready", "clear")}
++                                for i in (1, 2)
++                            }})
++
++
++class MockCallbackTests(unittest.TestCase):
++    def setUp(self):
++        self.frame = np.zeros((720, 1280, 3), dtype=np.uint8)
++        self.now = 100.0
++        self.ready = (Cue.CLEAR, Cue.CLEAR)
++        self.hud = True
++        self.action = DesktopSuperstringQte()
++        self.context = Mock()
++        self.context.tasker.stopping = False
++        self.context.get_node_data.side_effect = self.node
++        self.context.run_recognition.side_effect = self.recognize
++        self.context.run_action.return_value = SimpleNamespace(success=True)
++        self.argv = SimpleNamespace(task_detail=SimpleNamespace(task_id=1))
++        workspace = tempfile.TemporaryDirectory()
++        self.addCleanup(workspace.cleanup)
++        self.image_root = Path(workspace.name)
++        self.action._image_root = lambda: self.image_root
++        self.config = calibration()
++        for i in (1, 2):
++            for kind in ("ready", "clear"):
++                Image.new("RGB", (1, 1)).save(self.image_root / f"{CALIBRATION_PREFIX}{i}-{kind}.png")
++
++    @staticmethod
++    def node(name):
++        if name == STOCK:
++            return {"action": {"type": "ClickKey", "param": {"key": list(NORMAL_KEYS)}}}
++        for node, keys in KEY_NODES.values():
++            if name == node:
++                return {"action": {"type": "ClickKey", "param": {"key": list(keys)}}}
++        return {"recognition": {"type": "TemplateMatch",
++                               "param": {"roi": [1120, 108, 30, 30], "template": [name + ".png"]}}}
++
++    def recognize(self, name, image):
++        self.assertIs(image, self.frame)
++        if name == STOCK:
++            return SimpleNamespace(hit=self.hud)
++        label = name.removeprefix(CALIBRATION_PREFIX)
++        cue = self.ready[int(label[0]) - 1]
++        if cue is Cue.UNKNOWN:
++            return None
++        return SimpleNamespace(hit=(cue is Cue.READY) == label.endswith("ready"))
++
++    def tick(self, elapsed_ms=100, processing_ms=0):
++        self.now += elapsed_ms / 1000
++        before = self.context.run_action.call_count
++        self.context.tasker.controller.post_screencap.return_value.wait.return_value.get.return_value = self.frame
++        stamp = self.now
++        clock = Mock(side_effect=lambda: stamp if clock.call_count == 1 else stamp + processing_ms / 1000)
++        with patch("agent.custom.action.DesktopSuperstringQte.time.monotonic", clock), patch.object(
++                self.action, "_load", return_value=self.config):
++            result = self.action.run(self.context, self.argv)
++        actions = [call.args[0] for call in self.context.run_action.call_args_list[before:]]
++        self.assertLessEqual(len(actions), 1)
++        self.context.tasker.controller.post_click.assert_not_called()
++        self.context.run_task.assert_not_called()
++        return result, actions
++
++    def test_disabled_profile_only_runs_one_stock_action(self):
++        self.assertIsNone(DesktopSuperstringQte._load())
++        self.config = None
++        self.ready = (Cue.READY, Cue.READY)
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual([call.args[0] for call in self.context.run_recognition.call_args_list], [STOCK])
++
++    def test_disabled_default_without_hud_or_when_stopping_sends_no_keys(self):
++        self.config = None
++        self.hud = False
++        self.assertEqual(self.tick(), (True, []))
++        self.hud = True
++        self.context.tasker.stopping = True
++        self.assertEqual(self.tick(), (False, []))
++
++    def test_stale_frame_blocks_stock_and_switch(self):
++        for _ in range(2):
++            self.ready = (Cue.READY, Cue.READY)
++            self.assertEqual(self.tick(processing_ms=800), (True, []))
++        self.config = None
++        self.assertEqual(self.tick(processing_ms=800), (True, []))
++
++    def test_variant_frame_never_uses_other_geometry_for_switch(self):
++        self.frame = np.zeros((900, 1600, 3), dtype=np.uint8)
++        self.ready = (Cue.READY, Cue.READY)
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual(self.tick(), (True, [STOCK]))
++
++    def test_slot_2_only_waits_then_resumes_stock_on_timeout(self):
++        self.ready = (Cue.CLEAR, Cue.READY)
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual(self.tick(), (True, [KEY_NODES[2][0]]))
++        self.assertEqual(self.tick(elapsed_ms=300), (True, []))
++        self.assertEqual(self.tick(elapsed_ms=250), (True, [STOCK]))
++        self.assertEqual(self.action.states[1]["qte"].outcome, "timeout_unconfirmed")
++        self.assertEqual(self.tick(), (True, [STOCK]))
++
++    def test_pipeline_gap_resets_partial_readiness_and_keeps_consumed_lock(self):
++        self.ready = (Cue.READY, Cue.CLEAR)
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        # The outer HUD node skipped us long enough that frames don't form a streak.
++        self.assertEqual(self.tick(elapsed_ms=750), (True, [STOCK]))
++        self.assertEqual(self.tick(), (True, [KEY_NODES[1][0]]))
++        self.assertEqual(self.tick(elapsed_ms=750), (True, [STOCK]))
++        self.assertEqual(self.action.states[1]["qte"].outcome, "observation_lost_unconfirmed")
++        self.assertEqual(self.tick(), (True, [STOCK]))
++
++    def test_double_priority_and_reordering_require_clear_in_each_slot(self):
++        self.ready = (Cue.READY, Cue.READY)
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual(self.tick(), (True, [KEY_NODES[1][0]]))
++        self.ready = (Cue.CLEAR, Cue.READY)
++        self.assertEqual(self.tick(), (True, []))
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual(self.tick(elapsed_ms=400), (True, [STOCK]))
++        self.ready = (Cue.CLEAR, Cue.CLEAR)
++        self.tick()
++        self.tick()
++        self.ready = (Cue.CLEAR, Cue.READY)
++        self.tick()
++        self.assertEqual(self.tick(), (True, [KEY_NODES[2][0]]))
++
++    def test_hud_dropout_or_failed_screencap_cannot_replay_slot_1(self):
++        self.ready = (Cue.READY, Cue.CLEAR)
++        self.tick()
++        self.assertEqual(self.tick(), (True, [KEY_NODES[1][0]]))
++        self.hud = False
++        self.assertEqual(self.tick(), (True, []))
++        self.hud = True
++        frame, self.frame = self.frame, None
++        self.assertEqual(self.tick(), (False, []))
++        self.frame = frame
++        self.assertEqual(self.tick(elapsed_ms=600), (True, [STOCK]))
++        self.assertEqual(self.tick(), (True, [STOCK]))
++
++    def test_click_or_wrong_key_action_is_not_used(self):
++        def overrides(name):
++            if name == KEY_NODES[1][0]:
++                return {"action": {"type": "Click", "param": {"target": [1208, 147]}}}
++            return self.node(name)
++
++        self.context.get_node_data.side_effect = overrides
++        self.ready = (Cue.READY, Cue.CLEAR)
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual(self.tick(), (True, [STOCK]))
++        self.assertEqual(self.action.states[1]["qte"].outcome, "invalid_key_node")
++
++        self.config = None
++        self.context.get_node_data.side_effect = lambda name: {"action": {"type": "ClickKey", "param": {"key": [49, 50]}}}
++        self.assertEqual(self.tick(), (False, []))
++
++    def test_stop_mid_observation_suppresses_output(self):
++        self.ready = (Cue.READY, Cue.CLEAR)
++        self.tick()
++
++        def interrupted(name, image):
++            if name.startswith(CALIBRATION_PREFIX):
++                self.context.tasker.stopping = True
++            return self.recognize(name, image)
++
++        self.context.run_recognition.side_effect = interrupted
++        self.assertEqual(self.tick(), (False, []))
++
++    def test_snapshot_missing_pc_assets_keeps_stock(self):
++        with tempfile.TemporaryDirectory() as blank:
++            self.action._image_root = lambda: Path(blank)
++            self.ready = (Cue.READY, Cue.READY)
++            self.assertEqual(self.tick(), (True, [STOCK]))
++            self.assertTrue(all(call.args[0] == STOCK for call in self.context.run_recognition.call_args_list))
++
++    def test_failed_submit_then_next_callback_normal_no_repeat(self):
++        self.ready = (Cue.READY, Cue.CLEAR)
++        self.tick()
++        self.context.run_action.return_value = SimpleNamespace(success=False)
++        self.assertEqual(self.tick(), (True, [KEY_NODES[1][0]]))
++        self.assertEqual(self.action.states[1]["qte"].outcome, "controller_failed")
++        self.context.run_action.return_value = SimpleNamespace(success=True)
++        self.assertEqual(self.tick(elapsed_ms=800), (True, [STOCK]))
++
++
++class NativeTests(unittest.TestCase):
++    def _resource(self, *extra):
++        resource = Resource()
++        for bundle in ("base", *extra):
++            self.assertTrue(resource.post_bundle(RESOURCE / bundle).wait().succeeded)
++        return resource
++
++    def test_only_desktop_overlay_exposes_pc_nodes_and_legacy_options_are_unchanged(self):
++        cases = CASE_CONFIG["option"][OPTION]["cases"]
++        self.assertEqual(CASE_CONFIG["task"][0]["controller"], ["桌面端"])
++        self.assertEqual(CASE_CONFIG["option"][OPTION]["default_case"], "切人的通用战斗逻辑")
++        base = self._resource()
++        self.assertIsNone(base.get_node_data(PC_ENTRY))
++        base_next = base.get_node_data(TASK)["next"]
++        for overlays in (("resource_win32",), ("resource_win32", "resource_win32_jp"),
++                         ("resource_win32", "resource_tw"), ("resource_win32", "resource_win32_jp", "resource_tw")):
++            with self.subTest(overlays=overlays):
++                resource = self._resource(*overlays)
++                self.assertEqual(resource.get_node_data(PC_ENTRY)["action"]["param"]["custom_action"],
++                                 "DesktopSuperstringQte")
++                self.assertEqual(resource.get_node_data(STOCK)["action"]["param"]["key"], list(NORMAL_KEYS))
++                self.assertTrue(all(DesktopSuperstringQte._keys_match(resource, *args) for args in KEY_NODES.values()))
++                for case, want in zip(cases, ("超限空间战斗-切人-乱打战斗逻辑-战中", STOCK)):
++                    self.assertTrue(resource.override_pipeline(case["pipeline_override"]))
++                    self.assertEqual(resource.get_node_data(TASK)["next"][0]["name"], want)
++                self.assertEqual(cases[2]["name"], NEW_CASE)
++                self.assertTrue(resource.override_pipeline(cases[2]["pipeline_override"]))
++                expected = [dict(item) for item in base_next]
++                expected[1]["name"] = PC_ENTRY
++                self.assertEqual(resource.get_node_data(TASK)["next"], expected)
++        source = ast.parse((ROOT / "agent/CustomFile.py").read_text(encoding="utf-8"))
++        registration = next(n for n in source.body if isinstance(n, ast.ClassDef) and n.name == "DesktopSuperstringQte_Cls")
++        self.assertIn("DesktopSuperstringQte", ast.unparse(registration.decorator_list[0]))
++
++    def test_real_win32_resource_actions_via_memory_only_keyboard(self):
++        for triggered, expected in ((None, NORMAL_KEYS), (1, (49,)), (2, (50,))):
++            with self.subTest(triggered=triggered), tempfile.TemporaryDirectory() as directory:
++                resource = self._resource("resource_win32")
++                root = Path(directory)
++                (root / "image").mkdir()
++                (root / "pipeline").mkdir()
++                frame = np.zeros((720, 1280, 3), dtype=np.uint8)
++                keyboard = []
++                rng = np.random.default_rng(91)
++                pipe = {}
++                hud = "pc-synthetic-hud.png"
++                slots = [(hud, 30, 61, True)]
++                slots.extend((f"{CALIBRATION_PREFIX}{i}-{kind}", 1160, y,
++                              (triggered == i) == (kind == "ready"))
++                             for i, y in ((1, 140), (2, 270)) for kind in ("ready", "clear"))
++                for name, x, y, show in slots:
++                    pixels = rng.integers(10, 245, size=(16, 16, 3), dtype=np.uint8)
++                    filename = name if name.endswith(".png") else name + ".png"
++                    Image.fromarray(pixels).save(root / "image" / filename)
++                    if show:
++                        frame[y:y+16, x:x+16] = pixels
++                    if name != hud:
++                        pipe[name] = {"recognition": {"type": "TemplateMatch", "param": {
++                            "roi": [x-2, y-2, 21, 21], "threshold": [0.99], "template": [filename],
++                        }}}
++                (root / "pipeline/synthetic.json").write_text(jsonc.dumps(pipe, ensure_ascii=False), encoding="utf-8")
++                self.assertTrue(resource.post_bundle(root).wait().succeeded)
++                self.assertTrue(resource.override_pipeline(CASE_CONFIG["option"][OPTION]["cases"][2]["pipeline_override"]))
++
++                class Probe(DesktopSuperstringQte):
++                    @staticmethod
++                    def _image_root():
++                        return root / "image"
++
++                    @staticmethod
++                    def _load():
++                        return None if triggered is None else calibration(ready_frames=1)
++
++                class LocalKeys(CustomController):
++                    def connect(self):
++                        return True
++
++                    def request_uuid(self):
++                        return "pc-qte-memory-only-keys"
++
++                    def screencap(self):
++                        return frame[:, :, ::-1].copy()
++
++                    def get_features(self):
++                        return 0
++
++                    def click_key(self, keycode):
++                        keyboard.append(keycode)
++                        return True
++
++                controller, tasker, probe = LocalKeys(), Tasker(), Probe()
++                self.assertTrue(resource.register_custom_action("DesktopSuperstringQte", probe))
++                self.assertTrue(controller.post_connection().wait().succeeded)
++                self.assertTrue(tasker.bind(resource, controller))
++                replacement = {"recognition": {"type": "TemplateMatch", "param": {
++                    "roi": [28, 59, 21, 21], "template": [hud], "threshold": [0.99], "green_mask": False}}}
++                # Use the real selected PC node/action; only substitute images and
++                # end the fixture after one callback. Do not follow stock node's loop.
++                override = {STOCK: replacement, PC_ENTRY: {**replacement, "next": []}}
++                self.assertTrue(tasker.post_task(PC_ENTRY, override).wait().succeeded)
++                self.assertEqual(tuple(keyboard), expected)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.56.1
+

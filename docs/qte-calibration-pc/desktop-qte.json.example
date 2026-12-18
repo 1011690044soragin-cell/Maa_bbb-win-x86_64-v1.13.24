@@ -1,0 +1,24 @@
+{
+  "qte": {
+    "enabled": false,
+    "frame_size": [
+      1280,
+      720
+    ],
+    "ready_frames": 2,
+    "clear_frames": 2,
+    "confirm_timeout_ms": 750,
+    "cooldown_ms": 350,
+    "max_frame_age_ms": 500,
+    "slots": {
+      "1": {
+        "ready": "超弦空间-PC-QTE-本地标定-1-ready",
+        "clear": "超弦空间-PC-QTE-本地标定-1-clear"
+      },
+      "2": {
+        "ready": "超弦空间-PC-QTE-本地标定-2-ready",
+        "clear": "超弦空间-PC-QTE-本地标定-2-clear"
+      }
+    }
+  }
+}

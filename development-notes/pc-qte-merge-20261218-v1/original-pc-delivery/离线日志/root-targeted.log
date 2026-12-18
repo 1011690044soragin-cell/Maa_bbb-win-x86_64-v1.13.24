@@ -1,0 +1,156 @@
+test_click_or_wrong_key_action_is_not_used (test_desktop_superstring_qte.MockCallbackTests.test_click_or_wrong_key_action_is_not_used) ... DesktopSuperstringQte: 槽1 不是预期的单键 ClickKey，保留不切人出招
+DesktopSuperstringQte: PC 原出招节点不存在或不是预期的 ClickKey T/Q/E/F/J
+ok
+test_disabled_default_without_hud_or_when_stopping_sends_no_keys (test_desktop_superstring_qte.MockCallbackTests.test_disabled_default_without_hud_or_when_stopping_sends_no_keys) ... ok
+test_disabled_profile_only_runs_one_stock_action (test_desktop_superstring_qte.MockCallbackTests.test_disabled_profile_only_runs_one_stock_action) ... ok
+test_double_priority_and_reordering_require_clear_in_each_slot (test_desktop_superstring_qte.MockCallbackTests.test_double_priority_and_reordering_require_clear_in_each_slot) ... DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: cue_cleared_unconfirmed
+DesktopSuperstringQte: 槽2 click_submitted
+ok
+test_failed_submit_then_next_callback_normal_no_repeat (test_desktop_superstring_qte.MockCallbackTests.test_failed_submit_then_next_callback_normal_no_repeat) ... DesktopSuperstringQte: 槽1 controller_failed
+ok
+test_hud_dropout_or_failed_screencap_cannot_replay_slot_1 (test_desktop_superstring_qte.MockCallbackTests.test_hud_dropout_or_failed_screencap_cannot_replay_slot_1) ... DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: observation_lost_unconfirmed
+ok
+test_pipeline_gap_resets_partial_readiness_and_keeps_consumed_lock (test_desktop_superstring_qte.MockCallbackTests.test_pipeline_gap_resets_partial_readiness_and_keeps_consumed_lock) ... DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: observation_lost_unconfirmed
+ok
+test_slot_2_only_waits_then_resumes_stock_on_timeout (test_desktop_superstring_qte.MockCallbackTests.test_slot_2_only_waits_then_resumes_stock_on_timeout) ... DesktopSuperstringQte: 槽2 click_submitted
+DesktopSuperstringQte: timeout_unconfirmed
+ok
+test_snapshot_missing_pc_assets_keeps_stock (test_desktop_superstring_qte.MockCallbackTests.test_snapshot_missing_pc_assets_keeps_stock) ... DesktopSuperstringQte: PC QTE 标定不可用，保留不切人出招：QTE 节点 超弦空间-PC-QTE-本地标定-1-ready 缺少模板文件或模板不在 base/image：超弦空间-PC-QTE-本地标定-1-ready.png
+ok
+test_stale_frame_blocks_stock_and_switch (test_desktop_superstring_qte.MockCallbackTests.test_stale_frame_blocks_stock_and_switch) ... ok
+test_stop_mid_observation_suppresses_output (test_desktop_superstring_qte.MockCallbackTests.test_stop_mid_observation_suppresses_output) ... ok
+test_variant_frame_never_uses_other_geometry_for_switch (test_desktop_superstring_qte.MockCallbackTests.test_variant_frame_never_uses_other_geometry_for_switch) ... ok
+test_only_desktop_overlay_exposes_pc_nodes_and_legacy_options_are_unchanged (test_desktop_superstring_qte.NativeTests.test_only_desktop_overlay_exposes_pc_nodes_and_legacy_options_are_unchanged) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_real_win32_resource_actions_via_memory_only_keyboard (test_desktop_superstring_qte.NativeTests.test_real_win32_resource_actions_via_memory_only_keyboard) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+DesktopSuperstringQte: 槽1 click_submitted
+DesktopSuperstringQte: 槽2 click_submitted
+ok
+test_callback_stops_clicking_after_leaving_battle (test_superstring_integration.SuperstringIntegrationTests.test_callback_stops_clicking_after_leaving_battle) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_last_room_needs_a_positive_score (test_superstring_integration.SuperstringIntegrationTests.test_last_room_needs_a_positive_score) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_presets_use_ocr_results_and_confirm_the_scheme (test_superstring_integration.SuperstringIntegrationTests.test_presets_use_ocr_results_and_confirm_the_scheme) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_profiles_are_in_the_agent_tree_used_by_packaging (test_superstring_integration.SuperstringIntegrationTests.test_profiles_are_in_the_agent_tree_used_by_packaging) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_recommendation_dialog_returns_to_the_battle_flow (test_superstring_integration.SuperstringIntegrationTests.test_recommendation_dialog_returns_to_the_battle_flow) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_registration_is_inside_the_embedded_agent_scan_root (test_superstring_integration.SuperstringIntegrationTests.test_registration_is_inside_the_embedded_agent_scan_root) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_room_recognition_regions_are_separate (test_superstring_integration.SuperstringIntegrationTests.test_room_recognition_regions_are_separate) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_signet_style_assist_actions_are_not_team_switches (test_superstring_integration.SuperstringIntegrationTests.test_signet_style_assist_actions_are_not_team_switches) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_upper_and_lower_teams_are_independent (test_superstring_integration.SuperstringIntegrationTests.test_upper_and_lower_teams_are_independent) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_affirmative_confirmation_vs_disappearance_and_timeout (test_superstring_qte.CallbackTests.test_affirmative_confirmation_vs_disappearance_and_timeout) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：visually_confirmed
+SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+ok
+test_ambiguous_positive_evidence_is_unknown (test_superstring_qte.CallbackTests.test_ambiguous_positive_evidence_is_unknown) ... ok
+test_click_failure_resumes_without_retry (test_superstring_qte.CallbackTests.test_click_failure_resumes_without_retry) ... SuperstringCombat QTE 槽1：controller_failed
+ok
+test_disabled_and_no_signal_preserve_attack_cooldown (test_superstring_qte.CallbackTests.test_disabled_and_no_signal_preserve_attack_cooldown) ... ok
+test_exact_clear_threshold_at_completion_rearms_fresh_next_episode (test_superstring_qte.CallbackTests.test_exact_clear_threshold_at_completion_rearms_fresh_next_episode) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+SuperstringCombat QTE 槽1：click_submitted
+ok
+test_hud_loss_stop_and_missing_frame_do_not_replay (test_superstring_qte.CallbackTests.test_hud_loss_stop_and_missing_frame_do_not_replay) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：observation_lost_unconfirmed
+ok
+test_invalid_or_missing_config_or_node_leaves_legacy_path (test_superstring_qte.CallbackTests.test_invalid_or_missing_config_or_node_leaves_legacy_path) ... SuperstringCombat QTE 未启用：qte 节点不能跨槽或跨用途复用
+SuperstringCombat QTE 未启用：QTE 节点 test-ready1 缺失或不是已启用的带固定 ROI 的 TemplateMatch
+ok
+test_invalid_role_switch_coordinate_never_falls_back (test_superstring_qte.CallbackTests.test_invalid_role_switch_coordinate_never_falls_back) ... SuperstringCombat QTE 未启用：switch_1 坐标不在标定的截图范围内
+ok
+test_larger_16_by_9_geometry_does_not_reuse_1280_click_coordinates (test_superstring_qte.CallbackTests.test_larger_16_by_9_geometry_does_not_reuse_1280_click_coordinates) ... SuperstringCombat QTE 未启用：qte.frame_size 仅支持已标定的 [1280,720]，不自动缩放
+ok
+test_missing_role_switch_key_keeps_documented_default_coordinate (test_superstring_qte.CallbackTests.test_missing_role_switch_key_keeps_documented_default_coordinate) ... SuperstringCombat QTE 槽1：click_submitted
+ok
+test_missing_task_id_disables_qte_without_breaking_legacy (test_superstring_qte.CallbackTests.test_missing_task_id_disables_qte_without_breaking_legacy) ... ok
+test_missing_template_fails_closed (test_superstring_qte.CallbackTests.test_missing_template_fails_closed) ... SuperstringCombat QTE 未启用：QTE 节点 test-ready1 缺少模板文件或模板不在 base/image：test-ready1.png
+ok
+test_other_ready_slot_remains_locked_at_confirmation_or_timeout (test_superstring_qte.CallbackTests.test_other_ready_slot_remains_locked_at_confirmation_or_timeout) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：visually_confirmed
+SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+ok
+test_priority_and_two_slot_suppression_then_fresh_clear_rearm (test_superstring_qte.CallbackTests.test_priority_and_two_slot_suppression_then_fresh_clear_rearm) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+SuperstringCombat QTE 槽2：click_submitted
+ok
+test_rejects_directhit_and_shared_template (test_superstring_qte.CallbackTests.test_rejects_directhit_and_shared_template) ... ok
+test_rotation_has_priority_over_unverified_qte_in_combined_config (test_superstring_qte.CallbackTests.test_rotation_has_priority_over_unverified_qte_in_combined_config) ... SuperstringCombat QTE 未启用：不与固定 rotation 同时执行，保留固定轮转
+ok
+test_slot_reorder_requires_fresh_clear_even_if_slot_was_clear (test_superstring_qte.CallbackTests.test_slot_reorder_requires_fresh_clear_even_if_slot_was_clear) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+SuperstringCombat QTE 槽2：click_submitted
+ok
+test_slot_state_isolated_by_task_and_bounded (test_superstring_qte.CallbackTests.test_slot_state_isolated_by_task_and_bounded) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE 槽1：click_submitted
+ok
+test_slot_two_preempts_before_weapon_cooldown (test_superstring_qte.CallbackTests.test_slot_two_preempts_before_weapon_cooldown) ... SuperstringCombat QTE 槽2：click_submitted
+ok
+test_stale_or_wrong_size_frames_do_not_switch (test_superstring_qte.CallbackTests.test_stale_or_wrong_size_frames_do_not_switch) ... SuperstringCombat QTE 未启用：截图尺寸未标定，期望 (1280, 720)
+ok
+test_template_traversal_symlink_corrupt_and_oversized_rejected (test_superstring_qte.CallbackTests.test_template_traversal_symlink_corrupt_and_oversized_rejected) ... ok
+test_timeout_resumes_ordinary_attack_and_logs_unconfirmed (test_superstring_qte.CallbackTests.test_timeout_resumes_ordinary_attack_and_logs_unconfirmed) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+ok
+test_unknown_does_not_count_as_clear_or_keep_ready_streak (test_superstring_qte.CallbackTests.test_unknown_does_not_count_as_clear_or_keep_ready_streak) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+ok
+test_packaged_layout_and_real_role_team_options_offline (test_superstring_qte.NativeTests.test_packaged_layout_and_real_role_team_options_offline) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_real_maafw_matcher_and_callback_for_synthetic_slot2 (test_superstring_qte.NativeTests.test_real_maafw_matcher_and_callback_for_synthetic_slot2) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+SuperstringCombat QTE 槽2：click_submitted
+ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 2.301s
+
+OK

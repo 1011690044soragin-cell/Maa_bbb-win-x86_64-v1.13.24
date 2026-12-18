@@ -1,0 +1,19 @@
+{
+  "tests_run": 39,
+  "passed": 37,
+  "skipped": 2,
+  "failures": 0,
+  "errors": 0,
+  "framework": "v5.16.1",
+  "registration_check": true,
+  "skips": [
+    {
+      "test": "test_template_traversal_symlink_corrupt_and_oversized_rejected (test_superstring_qte.CallbackTests.test_template_traversal_symlink_corrupt_and_oversized_rejected)",
+      "reason": "当前环境不能创建符号链接；其余路径校验已执行"
+    },
+    {
+      "test": "test_packaged_layout_and_real_role_team_options_offline (test_superstring_qte.NativeTests.test_packaged_layout_and_real_role_team_options_offline)",
+      "reason": "Runtime distribution has no source tools/install.py; source packaging test not applicable"
+    }
+  ]
+}

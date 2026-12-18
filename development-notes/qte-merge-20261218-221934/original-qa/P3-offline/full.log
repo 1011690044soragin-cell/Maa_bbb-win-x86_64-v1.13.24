@@ -1,0 +1,314 @@
+test_bottom_positions_require_last_four_costs_and_bottom_marker (test_elysian_buff_sync.BuffSyncTests.test_bottom_positions_require_last_four_costs_and_bottom_marker) ... FAIL
+test_buff_start_missing_first_row_has_bounded_scroll_and_no_clicks (test_elysian_buff_sync.BuffSyncTests.test_buff_start_missing_first_row_has_bounded_scroll_and_no_clicks) ... ok
+test_buff_start_realigns_first_row_and_rejects_duplicate_rows (test_elysian_buff_sync.BuffSyncTests.test_buff_start_realigns_first_row_and_rejects_duplicate_rows) ... FAIL
+test_buff_start_searches_back_from_bottom_without_old_top_icon (test_elysian_buff_sync.BuffSyncTests.test_buff_start_searches_back_from_bottom_without_old_top_icon) ... FAIL
+test_checkbox_roi_fits_whole_template_without_changing_disabled_original (test_elysian_buff_sync.BuffSyncTests.test_checkbox_roi_fits_whole_template_without_changing_disabled_original) ... ok
+test_complete_cost_digits_and_order_distinguish_duplicate_prices (test_elysian_buff_sync.BuffSyncTests.test_complete_cost_digits_and_order_distinguish_duplicate_prices) ... FAIL
+test_final_verification_detects_mutually_exclusive_or_changed_choice (test_elysian_buff_sync.BuffSyncTests.test_final_verification_detects_mutually_exclusive_or_changed_choice) ... ok
+test_load_limit_or_user_stop_never_continues_to_other_choices (test_elysian_buff_sync.BuffSyncTests.test_load_limit_or_user_stop_never_continues_to_other_choices) ... FAIL
+test_matching_selection_and_all_off_do_not_reenable_old_buffs (test_elysian_buff_sync.BuffSyncTests.test_matching_selection_and_all_off_do_not_reenable_old_buffs) ... ok
+test_missing_row_does_not_mean_unchecked (test_elysian_buff_sync.BuffSyncTests.test_missing_row_does_not_mean_unchecked) ... FAIL
+test_no_effect_clicks_stop_after_two_attempts (test_elysian_buff_sync.BuffSyncTests.test_no_effect_clicks_stop_after_two_attempts) ... ok
+test_old_week_selections_are_cancelled_before_adding_any_new_one (test_elysian_buff_sync.BuffSyncTests.test_old_week_selections_are_cancelled_before_adding_any_new_one) ... ok
+test_scroll_is_bounded_and_success_marker_only_written_on_success (test_elysian_buff_sync.BuffSyncTests.test_scroll_is_bounded_and_success_marker_only_written_on_success) ... ok
+test_all_aomie_names_are_excluded_even_without_family_heading (test_elysian_disabled_signets.DisabledSignetTests.test_all_aomie_names_are_excluded_even_without_family_heading) ... ok
+test_blocked_gate_never_wins_even_with_user_priority (test_elysian_disabled_signets.DisabledSignetTests.test_blocked_gate_never_wins_even_with_user_priority) ... ok
+test_blocked_gate_prompt_never_clicks_or_walks_towards_it (test_elysian_disabled_signets.DisabledSignetTests.test_blocked_gate_prompt_never_clicks_or_walks_towards_it) ... ERROR
+test_mixed_reward_skips_aomie_and_only_blocked_reward_halts (test_elysian_disabled_signets.DisabledSignetTests.test_mixed_reward_skips_aomie_and_only_blocked_reward_halts) ... FAIL
+test_none_preserves_default_policy (test_elysian_disabled_signets.DisabledSignetTests.test_none_preserves_default_policy) ... ok
+test_shop_never_purchases_blocked_high_score_item (test_elysian_disabled_signets.DisabledSignetTests.test_shop_never_purchases_blocked_high_score_item) ... ok
+test_confirmed_floor_change_clears_pending_and_attempts (test_elysian_gate_entry.GateEntryTests.test_confirmed_floor_change_clears_pending_and_attempts) ... ok
+test_door_timeout_uses_pause_recovery_once_and_next_floor_resets_it (test_elysian_gate_entry.GateEntryTests.test_door_timeout_uses_pause_recovery_once_and_next_floor_resets_it) ... FAIL
+test_failed_clicks_pause_resume_and_allow_only_three_more_attempts (test_elysian_gate_entry.GateEntryTests.test_failed_clicks_pause_resume_and_allow_only_three_more_attempts) ... ok
+test_first_click_uses_inside_of_interaction_bar (test_elysian_gate_entry.GateEntryTests.test_first_click_uses_inside_of_interaction_bar) ... ok
+test_loading_and_unconfirmed_new_floor_never_move_or_click (test_elysian_gate_entry.GateEntryTests.test_loading_and_unconfirmed_new_floor_never_move_or_click) ... ERROR
+test_pause_recovery_times_out_or_respects_user_stop (test_elysian_gate_entry.GateEntryTests.test_pause_recovery_times_out_or_respects_user_stop) ... ok
+test_same_gate_requires_two_observations_before_retry (test_elysian_gate_entry.GateEntryTests.test_same_gate_requires_two_observations_before_retry) ... ok
+test_three_failed_clicks_reposition_once_then_reobserve (test_elysian_gate_entry.GateEntryTests.test_three_failed_clicks_reposition_once_then_reobserve) ... ok
+test_timeout_and_retry_limit_stop_instead_of_unbounded_input (test_elysian_gate_entry.GateEntryTests.test_timeout_and_retry_limit_stop_instead_of_unbounded_input) ... ERROR
+test_build_includes_and_loads_character_profile (test_elysian_integration.ElysianIntegrationTests.test_build_includes_and_loads_character_profile) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_configure_hands_off_to_stage_executor (test_elysian_integration.ElysianIntegrationTests.test_configure_hands_off_to_stage_executor) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ERROR
+test_custom_priorities_and_shop_reach_runtime (test_elysian_integration.ElysianIntegrationTests.test_custom_priorities_and_shop_reach_runtime) ... ERROR
+test_defaults_reach_runtime (test_elysian_integration.ElysianIntegrationTests.test_defaults_reach_runtime) ... ERROR
+test_desktop_keeps_original_flow (test_elysian_integration.ElysianIntegrationTests.test_desktop_keeps_original_flow) ... ok
+test_disabled_signet_option_is_last_and_reaches_stage (test_elysian_integration.ElysianIntegrationTests.test_disabled_signet_option_is_last_and_reaches_stage) ... ERROR
+test_prebattle_switch_routes_sync_with_each_target (test_elysian_integration.ElysianIntegrationTests.test_prebattle_switch_routes_sync_with_each_target) ... ERROR
+test_android_launch_modes_and_hidden_desktop_option (test_game_start.GameStartTests.test_android_launch_modes_and_hidden_desktop_option) ... ok
+test_channel_packages_are_preserved (test_game_start.GameStartTests.test_channel_packages_are_preserved) ... ok
+test_controller_start_failure_is_reported (test_game_start.GameStartTests.test_controller_start_failure_is_reported) ... ok
+test_desktop_esc_remains_optional (test_game_start.GameStartTests.test_desktop_esc_remains_optional) ... ok
+test_empty_package_and_cancel_do_not_start_app (test_game_start.GameStartTests.test_empty_package_and_cancel_do_not_start_app) ... ok
+test_frontend_and_companion_dlls_are_aligned_with_recoverable_backup (test_local_framework.LocalFrameworkTests.test_frontend_and_companion_dlls_are_aligned_with_recoverable_backup) ... 已对齐前端与agent的MaaFramework运行库，原前端库已备份。
+ok
+test_callback_stops_clicking_after_leaving_battle (test_superstring_integration.SuperstringIntegrationTests.test_callback_stops_clicking_after_leaving_battle) ... ok
+test_last_room_needs_a_positive_score (test_superstring_integration.SuperstringIntegrationTests.test_last_room_needs_a_positive_score) ... ok
+test_presets_use_ocr_results_and_confirm_the_scheme (test_superstring_integration.SuperstringIntegrationTests.test_presets_use_ocr_results_and_confirm_the_scheme) ... ok
+test_profiles_are_in_the_agent_tree_used_by_packaging (test_superstring_integration.SuperstringIntegrationTests.test_profiles_are_in_the_agent_tree_used_by_packaging) ... ok
+test_recommendation_dialog_returns_to_the_battle_flow (test_superstring_integration.SuperstringIntegrationTests.test_recommendation_dialog_returns_to_the_battle_flow) ... ok
+test_registration_is_inside_the_embedded_agent_scan_root (test_superstring_integration.SuperstringIntegrationTests.test_registration_is_inside_the_embedded_agent_scan_root) ... ok
+test_room_recognition_regions_are_separate (test_superstring_integration.SuperstringIntegrationTests.test_room_recognition_regions_are_separate) ... ok
+test_signet_style_assist_actions_are_not_team_switches (test_superstring_integration.SuperstringIntegrationTests.test_signet_style_assist_actions_are_not_team_switches) ... ok
+test_upper_and_lower_teams_are_independent (test_superstring_integration.SuperstringIntegrationTests.test_upper_and_lower_teams_are_independent) ... ok
+test_affirmative_confirmation_vs_disappearance_and_timeout (test_superstring_qte.CallbackTests.test_affirmative_confirmation_vs_disappearance_and_timeout) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：visually_confirmed
+SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+ok
+test_ambiguous_positive_evidence_is_unknown (test_superstring_qte.CallbackTests.test_ambiguous_positive_evidence_is_unknown) ... ok
+test_click_failure_resumes_without_retry (test_superstring_qte.CallbackTests.test_click_failure_resumes_without_retry) ... SuperstringCombat QTE 槽1：controller_failed
+ok
+test_disabled_and_no_signal_preserve_attack_cooldown (test_superstring_qte.CallbackTests.test_disabled_and_no_signal_preserve_attack_cooldown) ... ok
+test_exact_clear_threshold_at_completion_rearms_fresh_next_episode (test_superstring_qte.CallbackTests.test_exact_clear_threshold_at_completion_rearms_fresh_next_episode) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+SuperstringCombat QTE 槽1：click_submitted
+ok
+test_hud_loss_stop_and_missing_frame_do_not_replay (test_superstring_qte.CallbackTests.test_hud_loss_stop_and_missing_frame_do_not_replay) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：observation_lost_unconfirmed
+ok
+test_invalid_or_missing_config_or_node_leaves_legacy_path (test_superstring_qte.CallbackTests.test_invalid_or_missing_config_or_node_leaves_legacy_path) ... SuperstringCombat QTE 未启用：qte 节点不能跨槽或跨用途复用
+SuperstringCombat QTE 未启用：QTE 节点 test-ready1 缺失或不是已启用的带固定 ROI 的 TemplateMatch
+ok
+test_invalid_role_switch_coordinate_never_falls_back (test_superstring_qte.CallbackTests.test_invalid_role_switch_coordinate_never_falls_back) ... SuperstringCombat QTE 未启用：switch_1 坐标不在标定的截图范围内
+ok
+test_larger_16_by_9_geometry_does_not_reuse_1280_click_coordinates (test_superstring_qte.CallbackTests.test_larger_16_by_9_geometry_does_not_reuse_1280_click_coordinates) ... SuperstringCombat QTE 未启用：qte.frame_size 仅支持已标定的 [1280,720]，不自动缩放
+ok
+test_missing_role_switch_key_keeps_documented_default_coordinate (test_superstring_qte.CallbackTests.test_missing_role_switch_key_keeps_documented_default_coordinate) ... SuperstringCombat QTE 槽1：click_submitted
+ok
+test_missing_task_id_disables_qte_without_breaking_legacy (test_superstring_qte.CallbackTests.test_missing_task_id_disables_qte_without_breaking_legacy) ... ok
+test_missing_template_fails_closed (test_superstring_qte.CallbackTests.test_missing_template_fails_closed) ... SuperstringCombat QTE 未启用：QTE 节点 test-ready1 缺少模板文件或模板不在 base/image：test-ready1.png
+ok
+test_other_ready_slot_remains_locked_at_confirmation_or_timeout (test_superstring_qte.CallbackTests.test_other_ready_slot_remains_locked_at_confirmation_or_timeout) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：visually_confirmed
+SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+ok
+test_priority_and_two_slot_suppression_then_fresh_clear_rearm (test_superstring_qte.CallbackTests.test_priority_and_two_slot_suppression_then_fresh_clear_rearm) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+SuperstringCombat QTE 槽2：click_submitted
+ok
+test_rejects_directhit_and_shared_template (test_superstring_qte.CallbackTests.test_rejects_directhit_and_shared_template) ... ok
+test_rotation_has_priority_over_unverified_qte_in_combined_config (test_superstring_qte.CallbackTests.test_rotation_has_priority_over_unverified_qte_in_combined_config) ... SuperstringCombat QTE 未启用：不与固定 rotation 同时执行，保留固定轮转
+ok
+test_slot_reorder_requires_fresh_clear_even_if_slot_was_clear (test_superstring_qte.CallbackTests.test_slot_reorder_requires_fresh_clear_even_if_slot_was_clear) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+SuperstringCombat QTE 槽2：click_submitted
+ok
+test_slot_state_isolated_by_task_and_bounded (test_superstring_qte.CallbackTests.test_slot_state_isolated_by_task_and_bounded) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE 槽1：click_submitted
+ok
+test_slot_two_preempts_before_weapon_cooldown (test_superstring_qte.CallbackTests.test_slot_two_preempts_before_weapon_cooldown) ... SuperstringCombat QTE 槽2：click_submitted
+ok
+test_stale_or_wrong_size_frames_do_not_switch (test_superstring_qte.CallbackTests.test_stale_or_wrong_size_frames_do_not_switch) ... SuperstringCombat QTE 未启用：截图尺寸未标定，期望 (1280, 720)
+ok
+test_template_traversal_symlink_corrupt_and_oversized_rejected (test_superstring_qte.CallbackTests.test_template_traversal_symlink_corrupt_and_oversized_rejected) ... ok
+test_timeout_resumes_ordinary_attack_and_logs_unconfirmed (test_superstring_qte.CallbackTests.test_timeout_resumes_ordinary_attack_and_logs_unconfirmed) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+ok
+test_unknown_does_not_count_as_clear_or_keep_ready_streak (test_superstring_qte.CallbackTests.test_unknown_does_not_count_as_clear_or_keep_ready_streak) ... SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+ok
+test_packaged_layout_and_real_role_team_options_offline (test_superstring_qte.NativeTests.test_packaged_layout_and_real_role_team_options_offline) ... ok
+test_real_maafw_matcher_and_callback_for_synthetic_slot2 (test_superstring_qte.NativeTests.test_real_maafw_matcher_and_callback_for_synthetic_slot2) ... SuperstringCombat QTE 槽2：click_submitted
+ok
+
+======================================================================
+ERROR: test_blocked_gate_prompt_never_clicks_or_walks_towards_it (test_elysian_disabled_signets.DisabledSignetTests.test_blocked_gate_prompt_never_clicks_or_walks_towards_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_disabled_signets.py", line 108, in test_blocked_gate_prompt_never_clicks_or_walks_towards_it
+    run.navigate()
+  File "<project>/agent/custom/action/ElysianRun.py", line 489, in navigate
+    elif self.shop_passing:
+         ^^^^^^^^^^^^^^^^^
+AttributeError: 'ElysianRun' object has no attribute 'shop_passing'
+
+======================================================================
+ERROR: test_loading_and_unconfirmed_new_floor_never_move_or_click (test_elysian_gate_entry.GateEntryTests.test_loading_and_unconfirmed_new_floor_never_move_or_click)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_gate_entry.py", line 69, in test_loading_and_unconfirmed_new_floor_never_move_or_click
+    self.assertTrue(self.wait_at(115))
+                    ^^^^^^^^^^^^^^^^^
+  File "<project>/tests/test_elysian_gate_entry.py", line 42, in wait_at
+    return self.run.wait_gate_entry()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/agent/custom/action/ElysianRun.py", line 584, in wait_gate_entry
+    and self.enter_recovery < GATE_ENTER_RECOVERIES):
+        ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ElysianRun' object has no attribute 'enter_recovery'
+
+======================================================================
+ERROR: test_timeout_and_retry_limit_stop_instead_of_unbounded_input (test_elysian_gate_entry.GateEntryTests.test_timeout_and_retry_limit_stop_instead_of_unbounded_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_gate_entry.py", line 98, in test_timeout_and_retry_limit_stop_instead_of_unbounded_input
+    self.wait_at(131)
+  File "<project>/tests/test_elysian_gate_entry.py", line 42, in wait_at
+    return self.run.wait_gate_entry()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/agent/custom/action/ElysianRun.py", line 584, in wait_gate_entry
+    and self.enter_recovery < GATE_ENTER_RECOVERIES):
+        ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ElysianRun' object has no attribute 'enter_recovery'
+
+======================================================================
+ERROR: test_configure_hands_off_to_stage_executor (test_elysian_integration.ElysianIntegrationTests.test_configure_hands_off_to_stage_executor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_integration.py", line 122, in test_configure_hands_off_to_stage_executor
+    self.defaults()
+  File "<project>/tests/test_elysian_integration.py", line 51, in defaults
+    self.apply_case("往世乐土-关内流派", "华裳")
+  File "<project>/tests/test_elysian_integration.py", line 46, in apply_case
+    selected = next(c for c in self.options[option]["cases"] if c["name"] == case)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_custom_priorities_and_shop_reach_runtime (test_elysian_integration.ElysianIntegrationTests.test_custom_priorities_and_shop_reach_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_integration.py", line 101, in test_custom_priorities_and_shop_reach_runtime
+    self.defaults()
+  File "<project>/tests/test_elysian_integration.py", line 51, in defaults
+    self.apply_case("往世乐土-关内流派", "华裳")
+  File "<project>/tests/test_elysian_integration.py", line 46, in apply_case
+    selected = next(c for c in self.options[option]["cases"] if c["name"] == case)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_defaults_reach_runtime (test_elysian_integration.ElysianIntegrationTests.test_defaults_reach_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_integration.py", line 62, in test_defaults_reach_runtime
+    self.defaults()
+  File "<project>/tests/test_elysian_integration.py", line 51, in defaults
+    self.apply_case("往世乐土-关内流派", "华裳")
+  File "<project>/tests/test_elysian_integration.py", line 46, in apply_case
+    selected = next(c for c in self.options[option]["cases"] if c["name"] == case)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_disabled_signet_option_is_last_and_reaches_stage (test_elysian_integration.ElysianIntegrationTests.test_disabled_signet_option_is_last_and_reaches_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_integration.py", line 74, in test_disabled_signet_option_is_last_and_reaches_stage
+    self.defaults()
+  File "<project>/tests/test_elysian_integration.py", line 51, in defaults
+    self.apply_case("往世乐土-关内流派", "华裳")
+  File "<project>/tests/test_elysian_integration.py", line 46, in apply_case
+    selected = next(c for c in self.options[option]["cases"] if c["name"] == case)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_prebattle_switch_routes_sync_with_each_target (test_elysian_integration.ElysianIntegrationTests.test_prebattle_switch_routes_sync_with_each_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_integration.py", line 83, in test_prebattle_switch_routes_sync_with_each_target
+    self.defaults()
+  File "<project>/tests/test_elysian_integration.py", line 51, in defaults
+    self.apply_case("往世乐土-关内流派", "华裳")
+  File "<project>/tests/test_elysian_integration.py", line 46, in apply_case
+    selected = next(c for c in self.options[option]["cases"] if c["name"] == case)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+FAIL: test_bottom_positions_require_last_four_costs_and_bottom_marker (test_elysian_buff_sync.BuffSyncTests.test_bottom_positions_require_last_four_costs_and_bottom_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_buff_sync.py", line 196, in test_bottom_positions_require_last_four_costs_and_bottom_marker
+    self.assertEqual(action.row_y(3,object()),303)
+AssertionError: 302 != 303
+
+======================================================================
+FAIL: test_buff_start_realigns_first_row_and_rejects_duplicate_rows (test_elysian_buff_sync.BuffSyncTests.test_buff_start_realigns_first_row_and_rejects_duplicate_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_buff_sync.py", line 160, in test_buff_start_realigns_first_row_and_rejects_duplicate_rows
+    with self.assertRaisesRegex(RuntimeError, "第二、第三条"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_buff_start_searches_back_from_bottom_without_old_top_icon (test_elysian_buff_sync.BuffSyncTests.test_buff_start_searches_back_from_bottom_without_old_top_icon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_buff_sync.py", line 145, in test_buff_start_searches_back_from_bottom_without_old_top_icon
+    self.assertEqual(names, ["往世乐土-增益选择-已滑动至最下方"])
+AssertionError: Lists differ: ['往世乐土-增益选择-已滑动至最下方', '乐土战前-效果栏检测'] != ['往世乐土-增益选择-已滑动至最下方']
+
+First list contains 1 additional elements.
+First extra element 1:
+'乐土战前-效果栏检测'
+
+- ['往世乐土-增益选择-已滑动至最下方', '乐土战前-效果栏检测']
+?                     --------------
+
++ ['往世乐土-增益选择-已滑动至最下方']
+
+======================================================================
+FAIL: test_complete_cost_digits_and_order_distinguish_duplicate_prices (test_elysian_buff_sync.BuffSyncTests.test_complete_cost_digits_and_order_distinguish_duplicate_prices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_buff_sync.py", line 189, in test_complete_cost_digits_and_order_distinguish_duplicate_prices
+    with self.assertRaisesRegex(RuntimeError,"无法可靠定位"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_load_limit_or_user_stop_never_continues_to_other_choices (test_elysian_buff_sync.BuffSyncTests.test_load_limit_or_user_stop_never_continues_to_other_choices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_buff_sync.py", line 61, in test_load_limit_or_user_stop_never_continues_to_other_choices
+    with self.assertRaisesRegex(RuntimeError, "负荷上限"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_missing_row_does_not_mean_unchecked (test_elysian_buff_sync.BuffSyncTests.test_missing_row_does_not_mean_unchecked)
+----------------------------------------------------------------------
+RuntimeError: 无法定位战前增益第 1 条：没读到任何负荷数字
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_buff_sync.py", line 88, in test_missing_row_does_not_mean_unchecked
+    with self.assertRaisesRegex(RuntimeError, "无法可靠定位"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "无法可靠定位" does not match "无法定位战前增益第 1 条：没读到任何负荷数字"
+
+======================================================================
+FAIL: test_mixed_reward_skips_aomie_and_only_blocked_reward_halts (test_elysian_disabled_signets.DisabledSignetTests.test_mixed_reward_skips_aomie_and_only_blocked_reward_halts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_disabled_signets.py", line 72, in test_mixed_reward_skips_aomie_and_only_blocked_reward_halts
+    run.click.assert_called_once_with(580, 404, delay=.3)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 960, in assert_called_once_with
+    raise AssertionError(msg)
+AssertionError: Expected 'mock' to be called once. Called 2 times.
+Calls: [call(580, 404, delay=0.3), call(1147, 670, 0.6)].
+
+======================================================================
+FAIL: test_door_timeout_uses_pause_recovery_once_and_next_floor_resets_it (test_elysian_gate_entry.GateEntryTests.test_door_timeout_uses_pause_recovery_once_and_next_floor_resets_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<project>/tests/test_elysian_gate_entry.py", line 161, in test_door_timeout_uses_pause_recovery_once_and_next_floor_resets_it
+    self.assertTrue(self.run.gate_pause_used)
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 75 tests in 3.087s
+
+FAILED (failures=8, errors=8)

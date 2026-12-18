@@ -1,0 +1,12 @@
+{
+  "name": "默认队伍",
+  "opening": [],
+  "qte": {"enabled": false},
+  "cycle": [
+    {"action": "weapon", "interval_ms": 1200},
+    {"action": "attack", "interval_ms": 180},
+    {"action": "attack", "interval_ms": 180},
+    {"action": "attack", "interval_ms": 180},
+    {"action": "attack", "interval_ms": 180}
+  ]
+}

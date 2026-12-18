@@ -1,0 +1,35 @@
+{
+  "role": "浮生·渡尘之羽",
+  "variant": "elysian_jyxj",
+  "floor": 18,
+  "total": 18,
+  "role_verified": true,
+  "build_verified": true,
+  "acquired": [
+    "鏖斗·鏖战·鏖杀·鏖灭",
+    "浮生",
+    "极诣",
+    "浮生茫茫，百态皆苦",
+    "旭光",
+    "玄迹",
+    "繁星",
+    "空梦"
+  ],
+  "families": {},
+  "phase": "结算完成",
+  "target": "",
+  "result": "通关",
+  "reason": "已完成深层序列并按指定方式退出结算",
+  "exclusive_priority": [],
+  "buff_priority": [
+    "全伤",
+    "双伤",
+    "易伤",
+    "回复能量",
+    "双限提升"
+  ],
+  "gate_priority": [],
+  "disabled_families": [],
+  "shop_enabled": true,
+  "updated_at": "2026-12-13 21:05:35"
+}

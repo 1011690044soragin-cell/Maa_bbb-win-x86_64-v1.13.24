@@ -1,0 +1,85 @@
+Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：visually_confirmed
+SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+..SuperstringCombat QTE 槽1：controller_failed
+..SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+SuperstringCombat QTE 槽1：click_submitted
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：observation_lost_unconfirmed
+.SuperstringCombat QTE 未启用：qte 节点不能跨槽或跨用途复用
+SuperstringCombat QTE 未启用：QTE 节点 test-ready1 缺失或不是已启用的带固定 ROI 的 TemplateMatch
+.SuperstringCombat QTE 未启用：switch_1 坐标不在标定的截图范围内
+.SuperstringCombat QTE 未启用：qte.frame_size 仅支持已标定的 [1280,720]，不自动缩放
+.SuperstringCombat QTE 槽1：click_submitted
+..SuperstringCombat QTE 未启用：QTE 节点 test-ready1 缺少模板文件或模板不在 base/image：test-ready1.png
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：visually_confirmed
+SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+SuperstringCombat QTE 槽2：click_submitted
+..SuperstringCombat QTE 未启用：不与固定 rotation 同时执行，保留固定轮转
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：cue_cleared_unconfirmed
+SuperstringCombat QTE 槽2：click_submitted
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE 槽1：click_submitted
+.SuperstringCombat QTE 槽2：click_submitted
+.SuperstringCombat QTE 未启用：截图尺寸未标定，期望 (1280, 720)
+..SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+.SuperstringCombat QTE 槽1：click_submitted
+SuperstringCombat QTE：timeout_unconfirmed
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+.Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+SuperstringCombat QTE 槽2：click_submitted
+.
+----------------------------------------------------------------------
+Ran 34 tests in 2.009s
+
+OK

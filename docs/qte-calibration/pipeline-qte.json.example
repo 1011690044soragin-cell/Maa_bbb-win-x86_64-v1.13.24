@@ -1,0 +1,78 @@
+{
+  "本地标定-QTE-槽1-ready": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          1168,
+          110,
+          80,
+          78
+        ],
+        "threshold": [
+          0.95
+        ],
+        "template": [
+          "qte-local/slot1-ready.png"
+        ]
+      }
+    }
+  },
+  "本地标定-QTE-槽1-clear": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          1168,
+          110,
+          80,
+          78
+        ],
+        "threshold": [
+          0.95
+        ],
+        "template": [
+          "qte-local/slot1-clear.png"
+        ]
+      }
+    }
+  },
+  "本地标定-QTE-槽2-ready": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          1168,
+          248,
+          80,
+          78
+        ],
+        "threshold": [
+          0.95
+        ],
+        "template": [
+          "qte-local/slot2-ready.png"
+        ]
+      }
+    }
+  },
+  "本地标定-QTE-槽2-clear": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          1168,
+          248,
+          80,
+          78
+        ],
+        "threshold": [
+          0.95
+        ],
+        "template": [
+          "qte-local/slot2-clear.png"
+        ]
+      }
+    }
+  }
+}

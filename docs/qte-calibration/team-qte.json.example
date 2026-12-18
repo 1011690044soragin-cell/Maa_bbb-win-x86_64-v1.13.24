@@ -1,0 +1,24 @@
+{
+  "qte": {
+    "enabled": false,
+    "frame_size": [
+      1280,
+      720
+    ],
+    "ready_frames": 2,
+    "clear_frames": 2,
+    "cooldown_ms": 350,
+    "confirm_timeout_ms": 750,
+    "max_frame_age_ms": 500,
+    "slots": {
+      "1": {
+        "ready": "本地标定-QTE-槽1-ready",
+        "clear": "本地标定-QTE-槽1-clear"
+      },
+      "2": {
+        "ready": "本地标定-QTE-槽2-ready",
+        "clear": "本地标定-QTE-槽2-clear"
+      }
+    }
+  }
+}

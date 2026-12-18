@@ -1,0 +1,82 @@
+{
+  "超弦空间-PC-QTE-本地标定-1-ready": {
+    "enabled": false,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "template": [
+          "qte-pc-local/slot1-ready.png"
+        ],
+        "threshold": [
+          0.95
+        ]
+      }
+    }
+  },
+  "超弦空间-PC-QTE-本地标定-1-clear": {
+    "enabled": false,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "template": [
+          "qte-pc-local/slot1-clear.png"
+        ],
+        "threshold": [
+          0.95
+        ]
+      }
+    }
+  },
+  "超弦空间-PC-QTE-本地标定-2-ready": {
+    "enabled": false,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "template": [
+          "qte-pc-local/slot2-ready.png"
+        ],
+        "threshold": [
+          0.95
+        ]
+      }
+    }
+  },
+  "超弦空间-PC-QTE-本地标定-2-clear": {
+    "enabled": false,
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "roi": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "template": [
+          "qte-pc-local/slot2-clear.png"
+        ],
+        "threshold": [
+          0.95
+        ]
+      }
+    }
+  }
+}

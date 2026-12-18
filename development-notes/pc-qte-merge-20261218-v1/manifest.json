@@ -1,0 +1,289 @@
+{
+  "target": "C:\\Users\\Cucumber\\Desktop\\Maa_bbb-win-x86_64-v1.13.24",
+  "workspace": "C:\\Users\\Cucumber\\Desktop\\Maa_bbb_QTE_补丁与七份文档",
+  "time": "2026-12-18T23:22:03.945359",
+  "validation": {
+    "tests_run": 39,
+    "passed": 37,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "framework": "v5.16.1",
+    "registration_check": true,
+    "skips": [
+      {
+        "test": "test_template_traversal_symlink_corrupt_and_oversized_rejected (test_superstring_qte.CallbackTests.test_template_traversal_symlink_corrupt_and_oversized_rejected)",
+        "reason": "当前环境不能创建符号链接；其余路径校验已执行"
+      },
+      {
+        "test": "test_packaged_layout_and_real_role_team_options_offline (test_superstring_qte.NativeTests.test_packaged_layout_and_real_role_team_options_offline)",
+        "reason": "Runtime distribution has no source tools/install.py; source packaging test not applicable"
+      }
+    ]
+  },
+  "files": [
+    {
+      "scope": "installation",
+      "path": "agent/custom/action/DesktopSuperstringQte.py",
+      "existed": false,
+      "merged_sha256": "fb7b042b60f8cafae546917d576f987ae71c5e083df89722b98f43f6f8ce2bae"
+    },
+    {
+      "scope": "installation",
+      "path": "agent/custom/profiles/superstring/desktop_qte.json",
+      "existed": false,
+      "merged_sha256": "8d3fb3dd3ca273077af9c438fe19fa06fc1b65865314dd1d2b76b5d0507679e5"
+    },
+    {
+      "scope": "installation",
+      "path": "agent/CustomFile.py",
+      "existed": true,
+      "merged_sha256": "755ca1fc5331db29b4af7e001e663b02cbac844ff54398f887ac42c9e4ee9a2c",
+      "original_sha256": "2176d10f7ab022d72455bfffd05a763c3d355f4e19f5d54aa81bba99fa6d1861"
+    },
+    {
+      "scope": "installation",
+      "path": "docs/qte-calibration-pc/desktop-qte.json.example",
+      "existed": false,
+      "merged_sha256": "39a7c4cd04c784d9cfa3c2fa39070f5f36441b73899f7f95a75fc68754e3d898"
+    },
+    {
+      "scope": "installation",
+      "path": "docs/qte-calibration-pc/pipeline-qte-pc.json.example",
+      "existed": false,
+      "merged_sha256": "a4a15bc6388442c8f180a61aca960b10c7f4a4a8d4042b168685d06e178abea5"
+    },
+    {
+      "scope": "installation",
+      "path": "docs/qte-calibration-pc/README.md",
+      "existed": false,
+      "merged_sha256": "f9c45cad98bdc116fbc5904bb302837e34635452c8f279be55340d5cf366f4f3"
+    },
+    {
+      "scope": "installation",
+      "path": "QTE合并说明.md",
+      "existed": true,
+      "merged_sha256": "bfc8a290116e8021f274783a97219ec2091b73aa11a12f3e66114b5e341030e0",
+      "original_sha256": "98ceda77599826fcbf305efc69dce8d8560964e01213a4eb2117379eab9c21dc"
+    },
+    {
+      "scope": "installation",
+      "path": "resource/resource_win32/pipeline/周期性任务/超弦空间/PC-QTE.json",
+      "existed": false,
+      "merged_sha256": "33eabfb726edf56680af048191e4af91d5f4161f8a24cdcfde325b1271222138"
+    },
+    {
+      "scope": "installation",
+      "path": "tasks/周期性/超弦空间.json",
+      "existed": true,
+      "merged_sha256": "6a9d0456e01b82c2c545ec7037d910e441e0b021509e2e634ddfbc1650fcd3e4",
+      "original_sha256": "4ddd87d595429bd1f5432cb77278d7d931928eb3ac077f8242d83386a54d064d"
+    },
+    {
+      "scope": "installation",
+      "path": "tests/test_desktop_superstring_qte.py",
+      "existed": false,
+      "merged_sha256": "1debd294c9eb90fe8a2af12434c4226e03a8227614c570ae9c1ef2d88fe591fc"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/00_学习导航.md",
+      "existed": false,
+      "merged_sha256": "ed6a452f6c315d11516d4f1f80b896ad478eaa591ce4e86ddb7d1be3348c37b7"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/01_源码架构分析.md",
+      "existed": true,
+      "merged_sha256": "a9d2b633749351b7cb577cb2f9f27acdca1ad96b18fa35c9f0b561592499e165",
+      "original_sha256": "360a816540729cef118dbe483998ed4ebf68f8cb6e7a22def4c2df4e16858168"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/02_QTE系统设计方案.md",
+      "existed": true,
+      "merged_sha256": "33ac76d52e48f98b60bece822bb96195ba7a78fe44823f6fe2a7b3d0cbca72b0",
+      "original_sha256": "9b9e1afbc021ba51165a07713c49304062ba9079f0042a4139dc862c51ac378f"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/03_代码修改记录.md",
+      "existed": true,
+      "merged_sha256": "fdab1aa5bf8268d2bc8cd031a06d7bd489cc6810ccff77d88939c80df024e4a4",
+      "original_sha256": "517b23dcf63ba367cb3c575bddd28656cb08a38e8978e5fc936f70c609a34061"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/04_功能测试报告.md",
+      "existed": true,
+      "merged_sha256": "ea4dac2c8d7f7e855cc444c438c89a257fafccf1aa1e4e1774f54143ad4172fa",
+      "original_sha256": "b45293e5afa33dafc87da09703580d8277ddabf05953d11f06beab458028f6ec"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/05_系统架构学习手册.md",
+      "existed": true,
+      "merged_sha256": "27a505272fcb4393ddca33c735a32f7abd8756ca4bfcea8993a5af62beb500d6",
+      "original_sha256": "811adace775213950178d77b33bedfadef17e3cd71d50180e1e781f4d22b58b1"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/06_开发过程学习记录.md",
+      "existed": true,
+      "merged_sha256": "db7518cdabcf85dc55e219468af3fd13426c891e74de3c46866e5193ea3299db",
+      "original_sha256": "22287c82b13adc82ac5c96d52fcfc3db1d79c6527189a72d9c1ad5ba45a3db76"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/07_学习路线与自测题.md",
+      "existed": true,
+      "merged_sha256": "9088bbdc074ea976862588d4096043135c025f2817a3a40a7236c0c3b45e940d",
+      "original_sha256": "d8e65b961226092687cddfcaef61477a2a135fb4c4bdc08b1fb7a2e0fc12c972"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/PC接入说明/01_PC入口与方案.md",
+      "existed": false,
+      "merged_sha256": "d43f8d03839452595a7ccd6ce7cd12be2d29b7ac36c202e43419223bb7adfd75"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/PC接入说明/02_PC改动与测试.md",
+      "existed": false,
+      "merged_sha256": "bbddac82d5e26b57f5a031bdc76418e6a645666029f15bbbd1f72d705e7a7c40"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/PC接入说明/03_PC接入学习记录.md",
+      "existed": false,
+      "merged_sha256": "839f9a263c8bd5adc2647393919e027a9b0af709b1dda7386a48244f1e2aefce"
+    },
+    {
+      "scope": "installation",
+      "path": "交付文档/PC接入说明/使用说明.md",
+      "existed": false,
+      "merged_sha256": "9cd1fe22795289251aca24b73b4e5d223b98abc67b2fc046c7ae9822c55f9087"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/00_学习导航.md",
+      "existed": false,
+      "merged_sha256": "ed6a452f6c315d11516d4f1f80b896ad478eaa591ce4e86ddb7d1be3348c37b7"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/01_源码架构分析.md",
+      "existed": true,
+      "merged_sha256": "a9d2b633749351b7cb577cb2f9f27acdca1ad96b18fa35c9f0b561592499e165",
+      "original_sha256": "360a816540729cef118dbe483998ed4ebf68f8cb6e7a22def4c2df4e16858168"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/02_QTE系统设计方案.md",
+      "existed": true,
+      "merged_sha256": "33ac76d52e48f98b60bece822bb96195ba7a78fe44823f6fe2a7b3d0cbca72b0",
+      "original_sha256": "9b9e1afbc021ba51165a07713c49304062ba9079f0042a4139dc862c51ac378f"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/03_代码修改记录.md",
+      "existed": true,
+      "merged_sha256": "fdab1aa5bf8268d2bc8cd031a06d7bd489cc6810ccff77d88939c80df024e4a4",
+      "original_sha256": "517b23dcf63ba367cb3c575bddd28656cb08a38e8978e5fc936f70c609a34061"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/04_功能测试报告.md",
+      "existed": true,
+      "merged_sha256": "ea4dac2c8d7f7e855cc444c438c89a257fafccf1aa1e4e1774f54143ad4172fa",
+      "original_sha256": "b45293e5afa33dafc87da09703580d8277ddabf05953d11f06beab458028f6ec"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/05_系统架构学习手册.md",
+      "existed": true,
+      "merged_sha256": "27a505272fcb4393ddca33c735a32f7abd8756ca4bfcea8993a5af62beb500d6",
+      "original_sha256": "811adace775213950178d77b33bedfadef17e3cd71d50180e1e781f4d22b58b1"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/06_开发过程学习记录.md",
+      "existed": true,
+      "merged_sha256": "db7518cdabcf85dc55e219468af3fd13426c891e74de3c46866e5193ea3299db",
+      "original_sha256": "22287c82b13adc82ac5c96d52fcfc3db1d79c6527189a72d9c1ad5ba45a3db76"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/07_学习路线与自测题.md",
+      "existed": true,
+      "merged_sha256": "9088bbdc074ea976862588d4096043135c025f2817a3a40a7236c0c3b45e940d",
+      "original_sha256": "d8e65b961226092687cddfcaef61477a2a135fb4c4bdc08b1fb7a2e0fc12c972"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/PC接入说明/01_PC入口与方案.md",
+      "existed": false,
+      "merged_sha256": "d43f8d03839452595a7ccd6ce7cd12be2d29b7ac36c202e43419223bb7adfd75"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/PC接入说明/02_PC改动与测试.md",
+      "existed": false,
+      "merged_sha256": "bbddac82d5e26b57f5a031bdc76418e6a645666029f15bbbd1f72d705e7a7c40"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/PC接入说明/03_PC接入学习记录.md",
+      "existed": false,
+      "merged_sha256": "839f9a263c8bd5adc2647393919e027a9b0af709b1dda7386a48244f1e2aefce"
+    },
+    {
+      "scope": "workspace",
+      "path": "交付文档/PC接入说明/使用说明.md",
+      "existed": false,
+      "merged_sha256": "9cd1fe22795289251aca24b73b4e5d223b98abc67b2fc046c7ae9822c55f9087"
+    },
+    {
+      "scope": "workspace",
+      "path": "docs/qte-calibration/pipeline-qte.json.example",
+      "existed": false,
+      "merged_sha256": "1ee5307bb17e501aebbacf8c1e39e9dfe66536c269e7f2470e386ff7a4e42a02"
+    },
+    {
+      "scope": "workspace",
+      "path": "docs/qte-calibration/README.md",
+      "existed": false,
+      "merged_sha256": "d85645d3fbe29ba3b3ac1a447f9142ed59be21e6926987fdcc4e0cc5bccd6cfc"
+    },
+    {
+      "scope": "workspace",
+      "path": "docs/qte-calibration/team-qte.json.example",
+      "existed": false,
+      "merged_sha256": "479e3ed1f5b4b5862484a23902b0cce07d5320639bfa15af2a8d3dc15a4d397c"
+    },
+    {
+      "scope": "workspace",
+      "path": "docs/qte-calibration-pc/desktop-qte.json.example",
+      "existed": false,
+      "merged_sha256": "39a7c4cd04c784d9cfa3c2fa39070f5f36441b73899f7f95a75fc68754e3d898"
+    },
+    {
+      "scope": "workspace",
+      "path": "docs/qte-calibration-pc/pipeline-qte-pc.json.example",
+      "existed": false,
+      "merged_sha256": "a4a15bc6388442c8f180a61aca960b10c7f4a4a8d4042b168685d06e178abea5"
+    },
+    {
+      "scope": "workspace",
+      "path": "docs/qte-calibration-pc/README.md",
+      "existed": false,
+      "merged_sha256": "f9c45cad98bdc116fbc5904bb302837e34635452c8f279be55340d5cf366f4f3"
+    },
+    {
+      "scope": "workspace",
+      "path": "QTE合并说明.md",
+      "existed": false,
+      "merged_sha256": "bfc8a290116e8021f274783a97219ec2091b73aa11a12f3e66114b5e341030e0"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+test_callback_stops_clicking_after_leaving_battle (test_superstring_integration.SuperstringIntegrationTests.test_callback_stops_clicking_after_leaving_battle) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_last_room_needs_a_positive_score (test_superstring_integration.SuperstringIntegrationTests.test_last_room_needs_a_positive_score) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_presets_use_ocr_results_and_confirm_the_scheme (test_superstring_integration.SuperstringIntegrationTests.test_presets_use_ocr_results_and_confirm_the_scheme) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_profiles_are_in_the_agent_tree_used_by_packaging (test_superstring_integration.SuperstringIntegrationTests.test_profiles_are_in_the_agent_tree_used_by_packaging) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_recommendation_dialog_returns_to_the_battle_flow (test_superstring_integration.SuperstringIntegrationTests.test_recommendation_dialog_returns_to_the_battle_flow) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_registration_is_inside_the_embedded_agent_scan_root (test_superstring_integration.SuperstringIntegrationTests.test_registration_is_inside_the_embedded_agent_scan_root) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_room_recognition_regions_are_separate (test_superstring_integration.SuperstringIntegrationTests.test_room_recognition_regions_are_separate) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_signet_style_assist_actions_are_not_team_switches (test_superstring_integration.SuperstringIntegrationTests.test_signet_style_assist_actions_are_not_team_switches) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+test_upper_and_lower_teams_are_independent (test_superstring_integration.SuperstringIntegrationTests.test_upper_and_lower_teams_are_independent) ... Warning: vkCreateInstance: Found no drivers!
+Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER
+    at CheckVkSuccessImpl (/home/runner/work/MaaDeps/MaaDeps/vcpkg/buildtrees/dawn/src/817.213942-ed1bd29323.clean/src/dawn/native/vulkan/VulkanError.cpp:106)
+
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.370s
+
+OK

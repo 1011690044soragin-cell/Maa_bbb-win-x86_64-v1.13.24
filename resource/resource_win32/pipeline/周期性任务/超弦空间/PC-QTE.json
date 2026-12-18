@@ -1,0 +1,59 @@
+{
+    "超弦空间-PC-QTE-战中": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    54,
+                    83,
+                    150
+                ],
+                "green_mask": true,
+                "template": [
+                    "周期性任务/超弦空间/超弦空间-战斗中.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "DesktopSuperstringQte"
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 100,
+        "next": [
+            "超弦空间-死人了退出任务",
+            "超弦空间-战斗结束-胜利",
+            "超弦空间-PC-QTE-战中",
+            "[JumpBack]处于花火大招中",
+            "超弦空间-已进入战斗"
+        ]
+    },
+    "超弦空间-PC-QTE-按1": {
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": [
+                    49
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "超弦空间-PC-QTE-按2": {
+        "action": {
+            "type": "ClickKey",
+            "param": {
+                "key": [
+                    50
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    }
+}

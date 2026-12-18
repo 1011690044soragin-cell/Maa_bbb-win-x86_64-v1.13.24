@@ -1,0 +1,45 @@
+{
+  "role": "浮生·渡尘之羽",
+  "variant": "elysian_jyxj",
+  "floor": 17,
+  "total": 17,
+  "role_verified": true,
+  "build_verified": true,
+  "acquired": [
+    "天慧",
+    "鏖斗·鏖战·鏖杀·鏖灭",
+    "浮生",
+    "天慧之真言",
+    "极诣",
+    "玄迹",
+    "第四幕「汤匙」",
+    "唯神·唯我·唯一+1",
+    "猫猫之箴言",
+    "美酒的宣叙",
+    "俯视邪渊之「眼」",
+    "其三，不可暴戾",
+    "第六幕「嗤笑」",
+    "灵动的「P&C」"
+  ],
+  "families": {
+    "螺旋": 1,
+    "鏖灭": 1,
+    "空梦": 1
+  },
+  "phase": "检查本局",
+  "target": "",
+  "result": "已停止",
+  "reason": "用户停止",
+  "exclusive_priority": [],
+  "buff_priority": [
+    "全伤",
+    "双伤",
+    "易伤",
+    "回复能量",
+    "双限提升"
+  ],
+  "gate_priority": [],
+  "disabled_families": [],
+  "shop_enabled": true,
+  "updated_at": "2026-12-13 22:08:56"
+}
